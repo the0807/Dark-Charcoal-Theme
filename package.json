@@ -1,8 +1,9 @@
 {
   "name": "dark-charcoal-theme",
   "displayName": "Dark Charcoal Theme",
-  "description": "Dark Charcoal Theme",
-  "version": "1.0.13",
+  "description": "A charcoal (#212121) dark theme with a cohesive, high-contrast palette for the editor, UI and terminal",
+  "version": "2.0.0",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.70.0"
   },
@@ -13,13 +14,29 @@
     "url": "https://github.com/the0807"
   },
   "repository": {
-    "url": "https://github.com/the0807/Dark-Charcoal-Theme",
-    "type": "github"
+    "type": "git",
+    "url": "https://github.com/the0807/Dark-Charcoal-Theme"
   },
   "publisher": "the0807",
   "categories": [
-    "Themes"
+    "Themes",
+    "Extension Packs"
   ],
+  "keywords": [
+    "theme",
+    "color-theme",
+    "dark",
+    "dark theme",
+    "charcoal",
+    "gray"
+  ],
+  "galleryBanner": {
+    "color": "#212121",
+    "theme": "dark"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-theme.js"
+  },
   "contributes": {
     "themes": [
       {
@@ -29,84 +46,13 @@
       }
     ],
     "configurationDefaults": {
-      "terminal.integrated.fontFamily": "D2CodingLigature Nerd Font",
+      "terminal.integrated.fontFamily": "'D2CodingLigature Nerd Font', D2Coding, Consolas, 'Courier New', monospace",
       "editor.fontFamily": "'D2CodingLigature Nerd Font', D2Coding, Consolas, 'Courier New', monospace",
       "markdown.preview.fontFamily": "'D2CodingLigature Nerd Font', D2Coding, -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif",
-      "workbench.iconTheme": "material-icon-theme",
-      "git.autofetch": "all",
-      "better-todo-tree.general.tags": [
-          "TODO:",
-          "NOTE:",
-          "BUG:",
-          "WARNING:",
-          "FIXME:",
-          "CHECKLIST:",
-          "[ ]",
-          "[x]"
-      ],
-      "better-todo-tree.highlights.customHighlight": {
-        "TODO:": {
-          "foreground": "#FF8C00",
-          "gutterIcon": true,
-          "icon": "star-fill",
-          "iconColour": "#FFCB6B",
-          "type": "line"
-        },
-        "NOTE:": {
-          "foreground": "#3498DB",
-          "gutterIcon": true,
-          "icon": "pencil",
-          "iconColour": "#3498DB",
-          "type": "line"
-        },
-        "BUG:": {
-          "foreground": "#C792EA",
-          "gutterIcon": true,
-          "icon": "bug",
-          "iconColour": "#C792EA",
-          "type": "line"
-        },
-        "WARNING:": {
-          "foreground": "#FFCB6B",
-          "gutterIcon": true,
-          "icon": "alert",
-          "iconColour": "#FFCB6B",
-          "type": "line"
-        },
-        "FIXME:": {
-          "foreground": "#FF5555",
-          "gutterIcon": true,
-          "icon": "flame",
-          "iconColour": "#FF5555",
-          "type": "line"
-        },
-        "CHECKLIST:": {
-          "foreground": "#3498DB",
-          "gutterIcon": true,
-          "icon": "check-circle-fill",
-          "iconColour": "#3498DB",
-          "type": "line"
-        },
-        "[ ]": {
-          "foreground": "#FF5555",
-          "gutterIcon": true,
-          "icon": "x",
-          "iconColour": "#FF5555",
-          "type": "line"
-        },
-        "[x]": {
-          "foreground": "#50FA7B",
-          "gutterIcon": true,
-          "icon": "check",
-          "iconColour": "#50FA7B",
-          "type": "line"
-        }
-      },
-      "better-todo-tree.regex.regex": "(($TAGS).*(?:\\r?\\n[ \\t]*\\-(?!\\s*($TAGS)).*)*)",
-      "better-todo-tree.ripgrep.ripgrepArgs": "--multiline --pcre2"
+      "workbench.iconTheme": "material-icon-theme"
     }
   },
-  "extensionDependencies": [
+  "extensionPack": [
     "PKief.material-icon-theme",
     "oderwat.indent-rainbow",
     "xshrim.txt-syntax",

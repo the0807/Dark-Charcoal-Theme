@@ -21,6 +21,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Validate theme
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            node scripts/validate-theme.js "$GITHUB_REF_NAME"
+          else
+            node scripts/validate-theme.js
+          fi
+
       - name: Install vsce
         run: npm install -g @vscode/vsce
 

@@ -4,6 +4,32 @@ All notable changes to the "dark-charcoal-theme" extension will be documented in
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.0.0] - 2026-12-22
+
+### Added
+
+- Add colors for selection, lists, diff, merge, Git status, brackets, suggestions, hovers, scrollbars, testing, debugging, notebooks, charts and chat
+- Add monospace fallbacks for the terminal font
+- Add theme validation (JSON, duplicates, contrast, tag version) to the publish workflow
+
+### Changed
+
+- Redesign syntax highlighting to match the terminal palette
+- Unify the base background to `#212121` and raise menus, notifications and widgets to `#2A2A2A`
+- Dim inactive tabs so the active tab stands out
+- Move bundled extensions from `extensionDependencies` to `extensionPack` so each can be disabled or uninstalled individually
+- Reduce the size of the packaged images
+
+### Fixed
+
+- Fix unreadable terminal selection and low-contrast terminal, line number and syntax colors
+- Fix outdated Git Graph link and font name in README
+
+### Removed
+
+- Remove the `git.autofetch` default, so VS Code's own default applies
+- Remove `better-todo-tree.*` default settings
+
 ## [1.0.13] - 2026-06-08
 
 ### Changed

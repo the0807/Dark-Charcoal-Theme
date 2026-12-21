@@ -19,13 +19,13 @@
 1. Install **[Dark Charcoal Theme](https://marketplace.visualstudio.com/items?itemName=the0807.dark-charcoal-theme)**
 2. Open the command palette (`Ctrl or cmd + Shift + P`) → Select `Preferences: Color Theme` → Choose **"Dark Charcoal Theme"**  
 3. *(Optional)* If the **D2Coding font** does not apply correctly:  
-   - Open settings (`Ctrl + ,`) → Search for `terminal.integrated.fontFamily` and ensure it is set to `"D2Coding"`  
+   - Open settings (`Ctrl or cmd + ,`) → Search for `terminal.integrated.fontFamily` and ensure it starts with `'D2CodingLigature Nerd Font'`  
    - If the font is not installed, follow the installation steps below and restart VS Code  
 
 ---
 
 ### 🔌 **Recommended Extensions (Automatically Installed)**  
-This theme is best experienced with the following extensions. They will be automatically installed upon installation of this theme but can be individually enabled/disabled as needed.  
+This theme is best experienced with the following extensions. They are bundled as an extension pack, so they are installed together with this theme, and you can disable or uninstall any of them individually.  
 
 | **Extension**                                                                                                   | **Description**                                                                             |
 | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -34,12 +34,12 @@ This theme is best experienced with the following extensions. They will be autom
 | [**TXT Syntax**](https://marketplace.visualstudio.com/items?itemName=xshrim.txt-syntax)                         | Adds syntax highlighting support for plain text (`.txt`) files.                             |
 | [**Path Intellisense**](https://marketplace.visualstudio.com/items?itemName=christian-kohler.path-intellisense) | Auto-completes filenames and paths in your code for faster development.                     |
 | [**Markdown All in One**](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one)       | A comprehensive Markdown toolkit with shortcuts, live preview, table of contents, and more. |
-| [**Git Graph**](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph)                         | View a Git Graph of your repository, and perform Git actions from the graph.                |
+| [**Git Graph Plus**](https://marketplace.visualstudio.com/items?itemName=the0807.git-graph-plus)                 | View a Git Graph of your repository, and perform Git actions from the graph.                |
 
 ---
 
 ### 🔤 **Terminal Font Setup (D2CodingLigature Nerd Font)**  
-Dark Charcoal Theme sets **D2CodingLigature Nerd Font** as the default terminal font. **You must install the font manually for it to work correctly.**  
+Dark Charcoal Theme sets **D2CodingLigature Nerd Font** as the default editor and terminal font. **You must install the font manually**; otherwise the next available monospace font is used.  
 
 #### 📥 **How to Install D2CodingLigature Nerd Font**  
 1. Download the latest version of D2Coding Nerd Font from the [official GitHub repository](https://github.com/ryanoasis/nerd-fonts/tree/master/patched-fonts/D2Coding).  
@@ -47,7 +47,7 @@ Dark Charcoal Theme sets **D2CodingLigature Nerd Font** as the default terminal 
    - **Windows**: Open the `.ttf` file and click "Install"  
    - **Mac**: Open the `.ttf` file and click "Install"  
    - **Linux**: Move the `.ttf` file to `~/.fonts/` or `/usr/share/fonts/` and run `fc-cache -f -v`  
-3. Restart VS Code to apply the font to the terminal.  
+3. Restart VS Code to apply the font.  
 
 ---
 

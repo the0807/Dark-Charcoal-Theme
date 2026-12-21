@@ -1,6 +1,7 @@
 .vscode/**
 .vscode-test/**
+.github/**
+scripts/**
 .gitignore
-vsc-extension-quickstart.md
-
+.gitattributes
 CLAUDE.md

@@ -1,502 +1,497 @@
 {
+	"$schema": "vscode://schemas/color-theme",
 	"name": "Dark Charcoal Theme",
+	"type": "dark",
 	"colors": {
-		"activityBar.activeBorder": "#0078D4",
-		"activityBar.border": "#2B2B2B",
-		"activityBar.inactiveForeground": "#868686",
-		"activityBarBadge.background": "#0078D4",
-		"activityBarBadge.foreground": "#FFFFFF",
+		// ── 배경 단계 ──────────────────────────────
+		// 기본 배경: #212121 / 떠 있는 위젯: #2A2A2A / 입력창: #313131
+		// 구분선: #333333 / 위젯 테두리: #454545 / 강조색: #0078D4
+
+		// 공통
+		"foreground": "#CCCCCC",
+		"descriptionForeground": "#9D9D9D",
+		"disabledForeground": "#808080",
+		"errorForeground": "#FF6E6E",
+		"icon.foreground": "#CCCCCC",
+		"focusBorder": "#0078D4",
+		"widget.border": "#454545",
+		"widget.shadow": "#00000066",
+		"scrollbar.shadow": "#00000066",
+		"scrollbarSlider.background": "#80808040",
+		"scrollbarSlider.hoverBackground": "#80808066",
+		"scrollbarSlider.activeBackground": "#80808099",
+		"progressBar.background": "#0078D4",
 		"badge.background": "#616161",
 		"badge.foreground": "#F8F8F8",
+		"actionBar.toggledBackground": "#383A49",
+		"toolbar.hoverBackground": "#FFFFFF1A",
+		"keybindingLabel.foreground": "#CCCCCC",
+
+		// 본문 텍스트 (마크다운 미리보기, 환영 페이지 등)
+		"textBlockQuote.background": "#2A2A2A",
+		"textBlockQuote.border": "#616161",
+		"textCodeBlock.background": "#2A2A2A",
+		"textLink.foreground": "#82AAFF",
+		"textLink.activeForeground": "#A0CFFF",
+		"textPreformat.foreground": "#D0D0D0",
+		"textPreformat.background": "#3C3C3C",
+		"textSeparator.foreground": "#454545",
+		"welcomePage.tileBackground": "#2A2A2A",
+		"welcomePage.progress.foreground": "#0078D4",
+
+		// 버튼
 		"button.background": "#0078D4",
-		"button.border": "#FFFFFF12",
 		"button.foreground": "#FFFFFF",
+		"button.border": "#FFFFFF12",
 		"button.hoverBackground": "#026EC1",
 		"button.secondaryBackground": "#313131",
 		"button.secondaryForeground": "#CCCCCC",
 		"button.secondaryHoverBackground": "#3C3C3C",
-		"chat.slashCommandBackground": "#34414B",
-		"chat.slashCommandForeground": "#40A6FF",
-		"chat.editedFileForeground": "#E2C08D",
+
+		// 입력창, 체크박스, 드롭다운
 		"checkbox.background": "#313131",
-		"checkbox.border": "#3C3C3C",
-		"debugToolBar.background": "#181818",
-		"descriptionForeground": "#9D9D9D",
+		"checkbox.border": "#454545",
 		"dropdown.background": "#313131",
-		"dropdown.border": "#3C3C3C",
+		"dropdown.border": "#454545",
 		"dropdown.foreground": "#CCCCCC",
-		"dropdown.listBackground": "#1F1F1F",
-		"editor.findMatchBackground": "#9E6A03",
-		"editorGroup.border": "#FFFFFF17",
-		"editorGroupHeader.tabsBorder": "#2B2B2B",
-		"editorGutter.addedBackground": "#2EA043",
-		"editorGutter.deletedBackground": "#F85149",
-		"editorGutter.modifiedBackground": "#0078D4",
-		"editorLineNumber.activeForeground": "#CCCCCC",
-		"editorLineNumber.foreground": "#6E7681",
-		"editorOverviewRuler.border": "#010409",
-		"editorWidget.background": "#202020",
-		"errorForeground": "#F85149",
-		"focusBorder": "#0078D4",
-		"foreground": "#CCCCCC",
-		"icon.foreground": "#CCCCCC",
+		"dropdown.listBackground": "#2A2A2A",
 		"input.background": "#313131",
-		"input.border": "#3C3C3C",
+		"input.border": "#454545",
 		"input.foreground": "#CCCCCC",
-		"input.placeholderForeground": "#989898",
+		"input.placeholderForeground": "#9D9D9D",
 		"inputOption.activeBackground": "#2489DB82",
 		"inputOption.activeBorder": "#2488DB",
-		"keybindingLabel.foreground": "#CCCCCC",
-		"menu.background": "#1F1F1F",
-		"menu.selectionBackground": "#0078d4",
-		"notificationCenterHeader.background": "#1F1F1F",
-		"notificationCenterHeader.foreground": "#CCCCCC",
-		"notifications.background": "#1F1F1F",
-		"notifications.border": "#2B2B2B",
-		"notifications.foreground": "#CCCCCC",
-		"panel.border": "#2B2B2B",
-		"panelInput.border": "#2B2B2B",
-		"panelTitle.activeBorder": "#0078D4",
-		"panelTitle.activeForeground": "#CCCCCC",
-		"panelTitle.inactiveForeground": "#9D9D9D",
-		"peekViewEditor.background": "#1F1F1F",
-		"peekViewEditor.matchHighlightBackground": "#BB800966",
-		"peekViewResult.background": "#1F1F1F",
-		"peekViewResult.matchHighlightBackground": "#BB800966",
-		"pickerGroup.border": "#3C3C3C",
-		"progressBar.background": "#0078D4",
-		"quickInput.background": "#222222",
-		"quickInput.foreground": "#CCCCCC",
+		"inputValidation.errorBackground": "#4A2626",
+		"inputValidation.errorBorder": "#FF5555",
+		"inputValidation.warningBackground": "#453A22",
+		"inputValidation.warningBorder": "#FFCB6B",
+		"inputValidation.infoBackground": "#263449",
+		"inputValidation.infoBorder": "#82AAFF",
 		"settings.dropdownBackground": "#313131",
-		"settings.dropdownBorder": "#3C3C3C",
+		"settings.dropdownBorder": "#454545",
 		"settings.headerForeground": "#FFFFFF",
 		"settings.modifiedItemIndicator": "#BB800966",
-		"sideBar.border": "#2B2B2B",
+
+		// 목록, 트리 선택 및 hover
+		"list.activeSelectionBackground": "#37475F",
+		"list.activeSelectionForeground": "#FFFFFF",
+		"list.activeSelectionIconForeground": "#FFFFFF",
+		"list.inactiveSelectionBackground": "#363636",
+		"list.inactiveSelectionForeground": "#F8F8F2",
+		"list.hoverBackground": "#2E2E2E",
+		"list.focusOutline": "#0078D4",
+		"list.highlightForeground": "#82AAFF",
+		"list.dropBackground": "#383B3D",
+		"list.errorForeground": "#FF6E6E",
+		"list.warningForeground": "#FFCB6B",
+		"tree.indentGuidesStroke": "#585858",
+
+		// 메뉴
+		"menu.background": "#2A2A2A",
+		"menu.foreground": "#CCCCCC",
+		"menu.border": "#454545",
+		"menu.separatorBackground": "#454545",
+		"menu.selectionBackground": "#0078D4",
+		"menu.selectionForeground": "#FFFFFF",
+
+		// 알림
+		"notificationCenterHeader.background": "#313131",
+		"notificationCenterHeader.foreground": "#CCCCCC",
+		"notifications.background": "#2A2A2A",
+		"notifications.border": "#454545",
+		"notifications.foreground": "#CCCCCC",
+		"notificationsErrorIcon.foreground": "#FF5555",
+		"notificationsWarningIcon.foreground": "#FFCB6B",
+		"notificationsInfoIcon.foreground": "#82AAFF",
+
+		// 명령 팔레트
+		"quickInput.background": "#2A2A2A",
+		"quickInput.foreground": "#CCCCCC",
+		"quickInputList.focusBackground": "#37475F",
+		"quickInputList.focusForeground": "#FFFFFF",
+		"pickerGroup.border": "#454545",
+		"pickerGroup.foreground": "#82AAFF",
+
+		// 상단 타이틀 바, 명령 센터
+		"titleBar.activeForeground": "#F8F8F2",
+		"titleBar.activeBackground": "#212121",
+		"titleBar.inactiveForeground": "#9D9D9D",
+		"titleBar.inactiveBackground": "#212121",
+		"titleBar.border": "#333333",
+		"commandCenter.foreground": "#CCCCCC",
+		"commandCenter.background": "#2A2A2A",
+		"commandCenter.border": "#454545",
+		"commandCenter.activeForeground": "#F8F8F2",
+		"commandCenter.activeBackground": "#363636",
+
+		// 맨 왼쪽 activityBar
+		"activityBar.foreground": "#F8F8F2",
+		"activityBar.inactiveForeground": "#909090",
+		"activityBar.background": "#212121",
+		"activityBar.border": "#333333",
+		"activityBar.activeBorder": "#0078D4",
+		"activityBarBadge.background": "#0078D4",
+		"activityBarBadge.foreground": "#FFFFFF",
+
+		// 사이드바 (파일, 폴더)
 		"sideBar.foreground": "#CCCCCC",
-		"sideBarSectionHeader.border": "#2B2B2B",
+		"sideBar.background": "#212121",
+		"sideBar.border": "#333333",
 		"sideBarTitle.foreground": "#CCCCCC",
-		"statusBar.border": "#2B2B2B",
+		"sideBarSectionHeader.foreground": "#F8F8F2",
+		"sideBarSectionHeader.background": "#212121",
+		"sideBarSectionHeader.border": "#333333",
+
+		// 에디터 그룹, 탭
+		"editorGroup.border": "#333333",
+		"editorGroupHeader.tabsBackground": "#212121",
+		"editorGroupHeader.tabsBorder": "#333333",
+		"tab.activeForeground": "#F8F8F2",
+		"tab.activeBackground": "#212121",
+		"tab.activeBorder": "#212121",
+		"tab.activeBorderTop": "#0078D4",
+		"tab.inactiveForeground": "#9D9D9D",
+		"tab.inactiveBackground": "#212121",
+		"tab.hoverForeground": "#F8F8F2",
+		"tab.hoverBackground": "#2A2A2A",
+		"tab.selectedForeground": "#F8F8F2",
+		"tab.selectedBackground": "#2A2A2A",
+		"tab.selectedBorderTop": "#6CADDF",
+		"tab.border": "#333333",
+		"tab.lastPinnedBorder": "#CCCCCC33",
+		"tab.unfocusedActiveBorder": "#212121",
+		"tab.unfocusedActiveBorderTop": "#454545",
+		"tab.unfocusedHoverBackground": "#2A2A2A",
+		"breadcrumb.foreground": "#9D9D9D",
+		"breadcrumb.background": "#212121",
+		"breadcrumb.focusForeground": "#F8F8F2",
+		"breadcrumb.activeSelectionForeground": "#F8F8F2",
+		"breadcrumbPicker.background": "#2A2A2A",
+
+		// 하단 상태바
+		"statusBar.foreground": "#F8F8F2",
+		"statusBar.background": "#212121",
+		"statusBar.border": "#333333",
+		"statusBar.focusBorder": "#0078D4",
+		"statusBar.noFolderBackground": "#212121",
 		"statusBar.debuggingBackground": "#0078D4",
 		"statusBar.debuggingForeground": "#FFFFFF",
-		"statusBar.focusBorder": "#0078D4",
-		"statusBar.noFolderBackground": "#1F1F1F",
 		"statusBarItem.focusBorder": "#0078D4",
+		"statusBarItem.hoverBackground": "#FFFFFF1F",
+		"statusBarItem.hoverForeground": "#FFFFFF",
 		"statusBarItem.prominentBackground": "#6E768166",
 		"statusBarItem.remoteBackground": "#0078D4",
 		"statusBarItem.remoteForeground": "#FFFFFF",
-		"tab.activeBorder": "#1F1F1F",
-		"tab.activeBorderTop": "#0078D4",
-		"tab.selectedBorderTop": "#6caddf",
-		"tab.border": "#2B2B2B",
-		"tab.hoverBackground": "#1F1F1F",
-		"tab.unfocusedActiveBorder": "#1F1F1F",
-		"tab.unfocusedActiveBorderTop": "#2B2B2B",
-		"tab.unfocusedHoverBackground": "#1F1F1F",
-		"terminal.tab.activeBorder": "#0078D4",
-		"textBlockQuote.background": "#2B2B2B",
-		"textBlockQuote.border": "#616161",
-		"textCodeBlock.background": "#2B2B2B",
-		"textLink.activeForeground": "#4daafc",
-		"textLink.foreground": "#4daafc",
-		"textPreformat.foreground": "#D0D0D0",
-		"textPreformat.background": "#3C3C3C",
-		"textSeparator.foreground": "#21262D",
-		"titleBar.border": "#2B2B2B",
-		"titleBar.inactiveBackground": "#1F1F1F",
-		"titleBar.inactiveForeground": "#9D9D9D",
-		"welcomePage.tileBackground": "#2B2B2B",
-		"welcomePage.progress.foreground": "#0078D4",
-		"widget.border": "#313131",
+		"statusBarItem.errorBackground": "#B3261E",
+		"statusBarItem.errorForeground": "#FFFFFF",
+		"statusBarItem.warningBackground": "#7A5200",
+		"statusBarItem.warningForeground": "#FFFFFF",
+
+		// 하단 패널
+		"panel.background": "#212121",
+		"panel.border": "#333333",
+		"panelInput.border": "#454545",
+		"panelTitle.activeBorder": "#0078D4",
+		"panelTitle.activeForeground": "#F8F8F2",
+		"panelTitle.inactiveForeground": "#9D9D9D",
+
+		// 에디터 기본
+		"editor.foreground": "#F8F8F2",
+		"editor.background": "#212121",
+		"editorCursor.foreground": "#ECEFF4",
+		"editorLineNumber.foreground": "#8C8C8C",
+		"editorLineNumber.activeForeground": "#F8F8F2",
+		"editor.lineHighlightBackground": "#FFFFFF0A",
+		"editor.lineHighlightBorder": "#00000000",
+		"editorWhitespace.foreground": "#FFFFFF26",
 		"editorIndentGuide.background1": "#404040",
 		"editorIndentGuide.activeBackground1": "#707070",
-		"editor.selectionHighlightBackground": "#ADD6FF26",
-		"list.dropBackground": "#383B3D",
-		"menu.foreground": "#CCCCCC",
-		"menu.separatorBackground": "#454545",
-		"menu.border": "#454545",
-		"ports.iconRunningProcessForeground": "#369432",
-		"tab.selectedBackground": "#222222",
-		"tab.selectedForeground": "#ffffffa0",
-		"tab.lastPinnedBorder": "#ccc3",
-		"list.activeSelectionIconForeground": "#FFF",
-		"terminal.inactiveSelectionBackground": "#3A3D41",
-		"actionBar.toggledBackground": "#383a49",
+		"editorRuler.foreground": "#404040",
+		"editorCodeLens.foreground": "#909090",
+		"editorLink.activeForeground": "#82AAFF",
+		"editorGhostText.foreground": "#909090",
+		"editorInlayHint.foreground": "#A8A8A8",
+		"editorInlayHint.background": "#FFFFFF0F",
+		"editorStickyScroll.background": "#212121",
+		"editorStickyScroll.border": "#333333",
+		"editorStickyScrollHover.background": "#2A2A2A",
 
-		// 터미널 기본 배경 색상
-		"terminal.foreground": "#f8f8f2",
+		// 에디터 선택, 검색
+		"editor.selectionBackground": "#3D5276",
+		"editor.inactiveSelectionBackground": "#3D527699",
+		"editor.selectionHighlightBackground": "#ADD6FF26",
+		"editor.wordHighlightBackground": "#FFFFFF1F",
+		"editor.wordHighlightStrongBackground": "#82AAFF33",
+		"editor.findMatchBackground": "#855800",
+		"editor.findMatchBorder": "#FFCB6B",
+		"editor.findMatchHighlightBackground": "#FFCB6B33",
+		"editor.findRangeHighlightBackground": "#FFFFFF12",
+		"editor.hoverHighlightBackground": "#82AAFF26",
+
+		// 괄호
+		"editorBracketMatch.background": "#FFFFFF1A",
+		"editorBracketMatch.border": "#909090",
+		"editorBracketHighlight.foreground1": "#FFCB6B",
+		"editorBracketHighlight.foreground2": "#C792EA",
+		"editorBracketHighlight.foreground3": "#82AAFF",
+		"editorBracketHighlight.foreground4": "#FFCB6B",
+		"editorBracketHighlight.foreground5": "#C792EA",
+		"editorBracketHighlight.foreground6": "#82AAFF",
+		"editorBracketHighlight.unexpectedBracket.foreground": "#FF5555",
+
+		// 오류, 경고, 정보
+		"editorError.foreground": "#FF5555",
+		"editorWarning.foreground": "#FFCB6B",
+		"editorInfo.foreground": "#82AAFF",
+		"editorHint.foreground": "#9EDBA5",
+		"problemsErrorIcon.foreground": "#FF5555",
+		"problemsWarningIcon.foreground": "#FFCB6B",
+		"problemsInfoIcon.foreground": "#82AAFF",
+		"editorLightBulb.foreground": "#FFCB6B",
+
+		// 에디터 위젯 (자동완성, hover, 찾기)
+		"editorWidget.background": "#2A2A2A",
+		"editorWidget.foreground": "#CCCCCC",
+		"editorWidget.border": "#454545",
+		"editorHoverWidget.background": "#2A2A2A",
+		"editorHoverWidget.border": "#454545",
+		"editorSuggestWidget.background": "#2A2A2A",
+		"editorSuggestWidget.border": "#454545",
+		"editorSuggestWidget.foreground": "#CCCCCC",
+		"editorSuggestWidget.highlightForeground": "#82AAFF",
+		"editorSuggestWidget.focusHighlightForeground": "#A0CFFF",
+		"editorSuggestWidget.selectedBackground": "#37475F",
+		"editorSuggestWidget.selectedForeground": "#FFFFFF",
+
+		// peek view
+		"peekView.border": "#0078D4",
+		"peekViewTitle.background": "#2A2A2A",
+		"peekViewTitleLabel.foreground": "#F8F8F2",
+		"peekViewTitleDescription.foreground": "#9D9D9D",
+		"peekViewEditor.background": "#2A2A2A",
+		"peekViewEditor.matchHighlightBackground": "#BB800966",
+		"peekViewResult.background": "#2A2A2A",
+		"peekViewResult.matchHighlightBackground": "#BB800966",
+		"peekViewResult.selectionBackground": "#37475F",
+		"peekViewResult.selectionForeground": "#FFFFFF",
+
+		// 변경 표시, 눈금자, 미니맵
+		"editorGutter.addedBackground": "#2EA043",
+		"editorGutter.deletedBackground": "#F85149",
+		"editorGutter.modifiedBackground": "#0078D4",
+		"editorOverviewRuler.border": "#333333",
+		"editorOverviewRuler.findMatchForeground": "#FFCB6B99",
+		"editorOverviewRuler.errorForeground": "#FF5555",
+		"editorOverviewRuler.warningForeground": "#FFCB6B",
+		"editorOverviewRuler.infoForeground": "#82AAFF",
+		"minimap.selectionHighlight": "#82AAFF99",
+		"minimap.findMatchHighlight": "#FFCB6B99",
+		"minimap.errorHighlight": "#FF5555B3",
+		"minimap.warningHighlight": "#FFCB6BB3",
+
+		// diff, 병합 충돌
+		"diffEditor.insertedTextBackground": "#50FA7B26",
+		"diffEditor.insertedLineBackground": "#50FA7B14",
+		"diffEditor.removedTextBackground": "#FF555533",
+		"diffEditor.removedLineBackground": "#FF55551A",
+		"diffEditor.diagonalFill": "#FFFFFF1A",
+		"diffEditor.border": "#333333",
+		"merge.currentHeaderBackground": "#50FA7B4D",
+		"merge.currentContentBackground": "#50FA7B1F",
+		"merge.incomingHeaderBackground": "#82AAFF4D",
+		"merge.incomingContentBackground": "#82AAFF1F",
+
+		// Git 상태
+		"gitDecoration.addedResourceForeground": "#9EDBA5",
+		"gitDecoration.untrackedResourceForeground": "#9EDBA5",
+		"gitDecoration.modifiedResourceForeground": "#FFCB6B",
+		"gitDecoration.stageModifiedResourceForeground": "#FFCB6B",
+		"gitDecoration.renamedResourceForeground": "#8BE9FD",
+		"gitDecoration.deletedResourceForeground": "#FF7B7B",
+		"gitDecoration.stageDeletedResourceForeground": "#FF7B7B",
+		"gitDecoration.conflictingResourceForeground": "#F2A272",
+		"gitDecoration.submoduleResourceForeground": "#82AAFF",
+		"gitDecoration.ignoredResourceForeground": "#808080",
+
+		// 차트
+		"charts.foreground": "#CCCCCC",
+		"charts.lines": "#80808080",
+		"charts.red": "#FF7B7B",
+		"charts.blue": "#82AAFF",
+		"charts.yellow": "#FFCB6B",
+		"charts.orange": "#F2A272",
+		"charts.green": "#9EDBA5",
+		"charts.purple": "#C792EA",
+
+		// 테스트
+		"testing.iconPassed": "#50FA7B",
+		"testing.iconFailed": "#FF5555",
+		"testing.iconErrored": "#FF5555",
+		"testing.iconQueued": "#FFCB6B",
+		"testing.iconSkipped": "#909090",
+		"testing.iconUnset": "#909090",
+		"testing.runAction": "#50FA7B",
+
+		// 디버그
+		"debugToolBar.background": "#2A2A2A",
+		"debugToolBar.border": "#454545",
+		"debugIcon.breakpointForeground": "#FF5555",
+		"debugIcon.startForeground": "#50FA7B",
+		"debugIcon.stopForeground": "#FF5555",
+		"debugTokenExpression.name": "#C792EA",
+		"debugTokenExpression.value": "#CCCCCC",
+		"debugTokenExpression.string": "#9EDBA5",
+		"debugTokenExpression.number": "#F2A272",
+		"debugTokenExpression.boolean": "#F2A272",
+		"debugTokenExpression.error": "#FF6E6E",
+		"editor.stackFrameHighlightBackground": "#FFCB6B26",
+		"editor.focusedStackFrameHighlightBackground": "#50FA7B1F",
+		"ports.iconRunningProcessForeground": "#50FA7B",
+
+		// 노트북
+		"notebook.cellBorderColor": "#454545",
+		"notebook.cellEditorBackground": "#2A2A2A",
+		"notebook.focusedCellBorder": "#0078D4",
+		"notebook.selectedCellBackground": "#2A2A2A",
+		"notebookStatusSuccessIcon.foreground": "#50FA7B",
+		"notebookStatusErrorIcon.foreground": "#FF5555",
+
+		// 채팅
+		"chat.requestBackground": "#2A2A2A",
+		"chat.requestBorder": "#454545",
+		"chat.slashCommandBackground": "#263449",
+		"chat.slashCommandForeground": "#82AAFF",
+		"chat.editedFileForeground": "#FFCB6B",
+		"inlineChat.background": "#2A2A2A",
+		"inlineChat.border": "#454545",
+
+		// 터미널
+		"terminal.foreground": "#F8F8F2",
 		"terminal.background": "#212121",
-	
-		// 터미널 커서 색상
-		"terminalCursor.foreground": "#eceff4",
-		"terminalCursor.background": "#808080",
-	
-		// 터미널에서 텍스트 선택 시 배경색
-		"terminal.selectionBackground": "#f8f8f2",
-	
-		// 패널 배경색
-		"panel.background": "#212121",
-	
-		// 터미널 ANSI 색상 설정
-		"terminal.ansiBlack": "#21222c",
-		"terminal.ansiRed": "#ff5555",
-		"terminal.ansiGreen": "#50fa7b",
-		"terminal.ansiYellow": "#ffcb6b",
-		"terminal.ansiBlue": "#82aaff",
-		"terminal.ansiMagenta": "#c792ea",
-		"terminal.ansiCyan": "#8be9fd",
-		"terminal.ansiWhite": "#f8f8f2",
-		"terminal.ansiBrightBlack": "#545454",
-		"terminal.ansiBrightRed": "#ff6e6e",
-		"terminal.ansiBrightGreen": "#69ff94",
-		"terminal.ansiBrightYellow": "#ffcb6b",
-		"terminal.ansiBrightBlue": "#a0cfff",
-		"terminal.ansiBrightMagenta": "#c792ea",
-		"terminal.ansiBrightCyan": "#a4ffff",
-		"terminal.ansiBrightWhite": "#f8f8f2",
-	
-		// vscdoe 전체 배경 색
-		"editor.foreground": "#f8f8f2",
-		"editor.background": "#212121",
-	
-		// 맨 왼쪽 activityBar
-		"activityBar.foreground": "#f8f8f2",
-		"activityBar.background": "#212121",
-	
-		// 사이드바(파일,폴더) 배경 색
-		//"sideBar.foreground": "#f8f8f2",
-		"sideBar.background": "#212121",
-		"sideBarSectionHeader.foreground": "#f8f8f2",
-		"sideBarSectionHeader.background": "#212121",
-	
-		// 그룹 헤더 전체 배경 색
-		"editorGroupHeader.tabsBackground": "#212121",
-	
-		// 선택된 탭 배경색
-		"tab.activeForeground": "#f8f8f2",
-		"tab.activeBackground": "#212121",
-	
-		// 비활성인 탭 배경색
-		"tab.inactiveForeground": "#f8f8f2",
-		"tab.inactiveBackground": "#212121",
-	
-		// 상단 타이틀 배경색
-		"titleBar.activeForeground": "#f8f8f2",
-		"titleBar.activeBackground": "#212121",
-	
-		// 하단 상태 배경색
-		"statusBar.foreground": "#f8f8f2",
-		"statusBar.background": "#212121"
+		"terminal.selectionBackground": "#3D5276",
+		"terminal.inactiveSelectionBackground": "#3A3D41",
+		"terminal.tab.activeBorder": "#0078D4",
+		"terminalCursor.foreground": "#ECEFF4",
+		"terminalCursor.background": "#212121",
+
+		// 터미널 ANSI 색상
+		"terminal.ansiBlack": "#3A3A3A",
+		"terminal.ansiRed": "#FF5555",
+		"terminal.ansiGreen": "#50FA7B",
+		"terminal.ansiYellow": "#FFCB6B",
+		"terminal.ansiBlue": "#82AAFF",
+		"terminal.ansiMagenta": "#C792EA",
+		"terminal.ansiCyan": "#8BE9FD",
+		"terminal.ansiWhite": "#F8F8F2",
+		"terminal.ansiBrightBlack": "#909090",
+		"terminal.ansiBrightRed": "#FF6E6E",
+		"terminal.ansiBrightGreen": "#69FF94",
+		"terminal.ansiBrightYellow": "#FFDD99",
+		"terminal.ansiBrightBlue": "#A0CFFF",
+		"terminal.ansiBrightMagenta": "#DDB3FF",
+		"terminal.ansiBrightCyan": "#A4FFFF",
+		"terminal.ansiBrightWhite": "#FFFFFF"
 	},
+	// 구문 강조는 터미널 팔레트와 같은 계열을 사용
+	// 보라: 키워드 / 파랑: 함수 / 노랑: 타입 / 초록: 문자열
+	// 주황: 숫자, 상수 / 하늘: 속성, 정규식 / 빨강: 태그, this
 	"tokenColors": [
 		{
+			"name": "기본 텍스트 및 임베디드 코드",
 			"scope": [
 				"meta.embedded",
 				"source.groovy.embedded",
+				"meta.template.expression",
 				"string meta.image.inline.markdown",
-				"variable.legacy.builtin.python"
+				"variable.legacy.builtin.python",
+				"storage.modifier.import.java",
+				"storage.modifier.package.java",
+				"variable.language.wildcard.java"
 			],
-			"settings": {
-				"foreground": "#D4D4D4"
-			}
+			"settings": { "foreground": "#F8F8F2" }
 		},
 		{
-			"scope": "emphasis",
-			"settings": {
-				"fontStyle": "italic"
-			}
+			"name": "주석",
+			"scope": ["comment", "punctuation.definition.comment"],
+			"settings": { "foreground": "#8C959E" }
 		},
 		{
-			"scope": "strong",
-			"settings": {
-				"fontStyle": "bold"
-			}
+			"name": "문자열",
+			"scope": ["string", "meta.embedded.assembly", "meta.preprocessor.string"],
+			"settings": { "foreground": "#9EDBA5" }
 		},
 		{
-			"scope": "header",
-			"settings": {
-				"foreground": "#000080"
-			}
-		},
-		{
-			"scope": "comment",
-			"settings": {
-				"foreground": "#6A9955"
-			}
-		},
-		{
-			"scope": "constant.language",
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
+			"name": "숫자, 언어 상수",
 			"scope": [
 				"constant.numeric",
-				"variable.other.enummember",
+				"constant.language",
+				"constant.character",
+				"constant.other.option",
+				"keyword.other.unit",
 				"keyword.operator.plus.exponent",
-				"keyword.operator.minus.exponent"
+				"keyword.operator.minus.exponent",
+				"meta.preprocessor.numeric",
+				"constant.sha.git-rebase"
 			],
-			"settings": {
-				"foreground": "#b5cea8"
-			}
+			"settings": { "foreground": "#F2A272" }
 		},
 		{
-			"scope": "constant.regexp",
-			"settings": {
-				"foreground": "#646695"
-			}
-		},
-		{
-			"scope": "entity.name.tag",
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
+			"name": "변수, 매개변수",
 			"scope": [
-				"entity.name.tag.css",
-				"entity.name.tag.less"
+				"variable",
+				"meta.definition.variable.name",
+				"support.variable",
+				"entity.name.variable"
 			],
-			"settings": {
-				"foreground": "#d7ba7d"
-			}
+			"settings": { "foreground": "#F8F8F2" }
 		},
 		{
-			"scope": "entity.other.attribute-name",
-			"settings": {
-				"foreground": "#9cdcfe"
-			}
+			"name": "상수 변수, enum 멤버",
+			"scope": ["variable.other.constant", "variable.other.enummember"],
+			"settings": { "foreground": "#F5C29F" }
 		},
 		{
+			"name": "속성, 객체 키",
 			"scope": [
-				"entity.other.attribute-name.class.css",
-				"source.css entity.other.attribute-name.class",
-				"entity.other.attribute-name.id.css",
-				"entity.other.attribute-name.parent-selector.css",
-				"entity.other.attribute-name.parent.less",
-				"source.css entity.other.attribute-name.pseudo-class",
-				"entity.other.attribute-name.pseudo-element.css",
-				"source.css.less entity.other.attribute-name.id",
-				"entity.other.attribute-name.scss"
-			],
-			"settings": {
-				"foreground": "#d7ba7d"
-			}
-		},
-		{
-			"scope": "invalid",
-			"settings": {
-				"foreground": "#f44747"
-			}
-		},
-		{
-			"scope": "markup.underline",
-			"settings": {
-				"fontStyle": "underline"
-			}
-		},
-		{
-			"scope": "markup.bold",
-			"settings": {
-				"fontStyle": "bold",
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"scope": "markup.heading",
-			"settings": {
-				"fontStyle": "bold",
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"scope": "markup.italic",
-			"settings": {
-				"fontStyle": "italic"
-			}
-		},
-		{
-			"scope": "markup.strikethrough",
-			"settings": {
-				"fontStyle": "strikethrough"
-			}
-		},
-		{
-			"scope": "markup.inserted",
-			"settings": {
-				"foreground": "#b5cea8"
-			}
-		},
-		{
-			"scope": "markup.deleted",
-			"settings": {
-				"foreground": "#ce9178"
-			}
-		},
-		{
-			"scope": "markup.changed",
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"scope": "punctuation.definition.quote.begin.markdown",
-			"settings": {
-				"foreground": "#6A9955"
-			}
-		},
-		{
-			"scope": "punctuation.definition.list.begin.markdown",
-			"settings": {
-				"foreground": "#6796e6"
-			}
-		},
-		{
-			"scope": "markup.inline.raw",
-			"settings": {
-				"foreground": "#ce9178"
-			}
-		},
-		{
-			"name": "brackets of XML/HTML tags",
-			"scope": "punctuation.definition.tag",
-			"settings": {
-				"foreground": "#808080"
-			}
-		},
-		{
-			"scope": [
-				"meta.preprocessor",
-				"entity.name.function.preprocessor"
-			],
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"scope": "meta.preprocessor.string",
-			"settings": {
-				"foreground": "#ce9178"
-			}
-		},
-		{
-			"scope": "meta.preprocessor.numeric",
-			"settings": {
-				"foreground": "#b5cea8"
-			}
-		},
-		{
-			"scope": "meta.structure.dictionary.key.python",
-			"settings": {
-				"foreground": "#9cdcfe"
-			}
-		},
-		{
-			"scope": "meta.diff.header",
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"scope": "storage",
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"scope": "storage.type",
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"scope": [
-				"storage.modifier",
-				"keyword.operator.noexcept"
-			],
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"scope": [
-				"string",
-				"meta.embedded.assembly"
-			],
-			"settings": {
-				"foreground": "#ce9178"
-			}
-		},
-		{
-			"scope": "string.tag",
-			"settings": {
-				"foreground": "#ce9178"
-			}
-		},
-		{
-			"scope": "string.value",
-			"settings": {
-				"foreground": "#ce9178"
-			}
-		},
-		{
-			"scope": "string.regexp",
-			"settings": {
-				"foreground": "#d16969"
-			}
-		},
-		{
-			"name": "String interpolation",
-			"scope": [
-				"punctuation.definition.template-expression.begin",
-				"punctuation.definition.template-expression.end",
-				"punctuation.section.embedded"
-			],
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"name": "Reset JavaScript string interpolation expression",
-			"scope": [
-				"meta.template.expression"
-			],
-			"settings": {
-				"foreground": "#d4d4d4"
-			}
-		},
-		{
-			"scope": [
-				"support.type.vendored.property-name",
+				"variable.other.property",
+				"variable.other.object.property",
+				"meta.object-literal.key",
+				"meta.structure.dictionary.key.python",
 				"support.type.property-name",
+				"support.type.vendored.property-name",
 				"source.css variable",
-				"source.coffee.embedded"
+				"source.coffee.embedded",
+				"support.function.git-rebase"
 			],
-			"settings": {
-				"foreground": "#9cdcfe"
-			}
+			"settings": { "foreground": "#9DDCEB" }
 		},
 		{
-			"scope": "keyword",
-			"settings": {
-				"foreground": "#569cd6"
-			}
+			"name": "this, self",
+			"scope": "variable.language",
+			"settings": { "foreground": "#FF7B7B" }
 		},
 		{
-			"scope": "keyword.control",
-			"settings": {
-				"foreground": "#569cd6"
-			}
+			"name": "키워드, 저장소 타입",
+			"scope": [
+				"keyword",
+				"storage",
+				"meta.preprocessor",
+				"entity.name.function.preprocessor",
+				"keyword.operator.noexcept",
+				"entity.name.operator"
+			],
+			"settings": { "foreground": "#C792EA" }
 		},
 		{
+			"name": "연산자",
 			"scope": "keyword.operator",
-			"settings": {
-				"foreground": "#d4d4d4"
-			}
+			"settings": { "foreground": "#B8C4D0" }
 		},
 		{
+			"name": "단어 형태의 연산자",
 			"scope": [
 				"keyword.operator.new",
+				"keyword.operator.delete",
 				"keyword.operator.expression",
 				"keyword.operator.cast",
 				"keyword.operator.sizeof",
@@ -507,78 +502,36 @@
 				"keyword.operator.logical.python",
 				"keyword.operator.wordlike"
 			],
-			"settings": {
-				"foreground": "#569cd6"
-			}
+			"settings": { "foreground": "#C792EA" }
 		},
 		{
-			"scope": "keyword.other.unit",
-			"settings": {
-				"foreground": "#b5cea8"
-			}
-		},
-		{
-			"scope": [
-				"punctuation.section.embedded.begin.php",
-				"punctuation.section.embedded.end.php"
-			],
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"scope": "support.function.git-rebase",
-			"settings": {
-				"foreground": "#9cdcfe"
-			}
-		},
-		{
-			"scope": "constant.sha.git-rebase",
-			"settings": {
-				"foreground": "#b5cea8"
-			}
-		},
-		{
-			"name": "coloring of the Java import and package identifiers",
-			"scope": [
-				"storage.modifier.import.java",
-				"variable.language.wildcard.java",
-				"storage.modifier.package.java"
-			],
-			"settings": {
-				"foreground": "#d4d4d4"
-			}
-		},
-		{
-			"name": "this.self",
-			"scope": "variable.language",
-			"settings": {
-				"foreground": "#569cd6"
-			}
-		},
-		{
-			"name": "Function declarations",
+			"name": "함수",
 			"scope": [
 				"entity.name.function",
 				"support.function",
 				"support.constant.handlebars",
 				"source.powershell variable.other.member",
-				"entity.name.operator.custom-literal" // See https://en.cppreference.com/w/cpp/language/user_literal
+				"entity.name.operator.custom-literal"
 			],
-			"settings": {
-				"foreground": "#DCDCAA"
-			}
+			"settings": { "foreground": "#82AAFF" }
 		},
 		{
-			"name": "Types declaration and references",
+			"name": "타입, 클래스, 네임스페이스",
 			"scope": [
 				"support.class",
 				"support.type",
 				"entity.name.type",
 				"entity.name.namespace",
-				"entity.other.attribute",
 				"entity.name.scope-resolution",
 				"entity.name.class",
+				"entity.other.attribute",
+				"entity.other.inherited-class",
+				"meta.type.cast.expr",
+				"meta.type.new.expr",
+				"support.constant.math",
+				"support.constant.dom",
+				"support.constant.json",
+				"punctuation.separator.namespace.ruby",
 				"storage.type.numeric.go",
 				"storage.type.byte.go",
 				"storage.type.boolean.go",
@@ -590,9 +543,9 @@
 				"storage.type.generic.cs",
 				"storage.type.modifier.cs",
 				"storage.type.variable.cs",
+				"storage.type.java",
 				"storage.type.annotation.java",
 				"storage.type.generic.java",
-				"storage.type.java",
 				"storage.type.object.array.java",
 				"storage.type.primitive.array.java",
 				"storage.type.primitive.java",
@@ -605,84 +558,87 @@
 				"storage.type.primitive.array.groovy",
 				"storage.type.primitive.groovy"
 			],
-			"settings": {
-				"foreground": "#4EC9B0"
-			}
+			"settings": { "foreground": "#FFCB6B" }
 		},
 		{
-			"name": "Types declaration and references, TS grammar specific",
+			"name": "라벨",
+			"scope": "entity.name.label",
+			"settings": { "foreground": "#C8C8C8" }
+		},
+		{
+			"name": "HTML, XML 태그",
+			"scope": "entity.name.tag",
+			"settings": { "foreground": "#FF7B7B" }
+		},
+		{
+			"name": "태그 괄호",
+			"scope": "punctuation.definition.tag",
+			"settings": { "foreground": "#9D9D9D" }
+		},
+		{
+			"name": "태그 속성",
+			"scope": "entity.other.attribute-name",
+			"settings": { "foreground": "#FFCB6B" }
+		},
+		{
+			"name": "CSS 선택자",
 			"scope": [
-				"meta.type.cast.expr",
-				"meta.type.new.expr",
-				"support.constant.math",
-				"support.constant.dom",
-				"support.constant.json",
-				"entity.other.inherited-class",
-				"punctuation.separator.namespace.ruby"
+				"entity.name.tag.css",
+				"entity.name.tag.less",
+				"entity.name.tag.scss",
+				"entity.other.attribute-name.class.css",
+				"source.css entity.other.attribute-name.class",
+				"entity.other.attribute-name.id.css",
+				"entity.other.attribute-name.parent-selector.css",
+				"entity.other.attribute-name.parent.less",
+				"source.css entity.other.attribute-name.pseudo-class",
+				"entity.other.attribute-name.pseudo-element.css",
+				"source.css.less entity.other.attribute-name.id",
+				"entity.other.attribute-name.scss"
 			],
-			"settings": {
-				"foreground": "#4EC9B0"
-			}
+			"settings": { "foreground": "#FFCB6B" }
 		},
 		{
-			"name": "Control flow / Special keywords",
-			"scope": [
-				"keyword.control",
-				"source.cpp keyword.operator.new",
-				"keyword.operator.delete",
-				"keyword.other.using",
-				"keyword.other.directive.using",
-				"keyword.other.operator",
-				"entity.name.operator"
-			],
-			"settings": {
-				"foreground": "#C586C0"
-			}
-		},
-		{
-			"name": "Variable and parameter name",
-			"scope": [
-				"variable",
-				"meta.definition.variable.name",
-				"support.variable",
-				"entity.name.variable",
-				"constant.other.placeholder" // placeholders in strings
-			],
-			"settings": {
-				"foreground": "#9CDCFE"
-			}
-		},
-		{
-			"name": "Constants and enums",
-			"scope": ["variable.other.constant", "variable.other.enummember"],
-			"settings": {
-				"foreground": "#4FC1FF"
-			}
-		},
-		{
-			"name": "Object keys, TS grammar specific",
-			"scope": ["meta.object-literal.key"],
-			"settings": {
-				"foreground": "#9CDCFE"
-			}
-		},
-		{
-			"name": "CSS property value",
+			"name": "CSS 속성값",
 			"scope": [
 				"support.constant.property-value",
 				"support.constant.font-name",
 				"support.constant.media-type",
 				"support.constant.media",
+				"support.constant.color",
 				"constant.other.color.rgb-value",
-				"constant.other.rgb-value",
-				"support.constant.color"
+				"constant.other.rgb-value"
 			],
-			"settings": {
-				"foreground": "#CE9178"
-			}
+			"settings": { "foreground": "#F2A272" }
 		},
 		{
-			"name": "Regular expression groups",
+			"name": "문자열 보간, PHP 태그",
+			"scope": [
+				"punctuation.definition.template-expression.begin",
+				"punctuation.definition.template-expression.end",
+				"punctuation.section.embedded"
+			],
+			"settings": { "foreground": "#C792EA" }
+		},
+		{
+			"name": "이스케이프 문자, 자리 표시자",
+			"scope": ["constant.character.escape", "constant.other.placeholder"],
+			"settings": { "foreground": "#8BE9FD" }
+		},
+		{
+			"name": "정규식",
+			"scope": [
+				"string.regexp",
+				"constant.regexp",
+				"constant.character.character-class.regexp",
+				"constant.other.character-class.set.regexp",
+				"constant.other.character-class.regexp",
+				"constant.character.set.regexp"
+			],
+			"settings": { "foreground": "#8BE9FD" }
+		},
+		{
+			"name": "정규식 그룹",
 			"scope": [
 				"punctuation.definition.group.regexp",
 				"punctuation.definition.group.assertion.regexp",
@@ -692,57 +648,88 @@
 				"keyword.operator.negation.regexp",
 				"support.other.parenthesis.regexp"
 			],
-			"settings": {
-				"foreground": "#CE9178"
-			}
+			"settings": { "foreground": "#FFCB6B" }
 		},
 		{
+			"name": "정규식 연산자",
 			"scope": [
-				"constant.character.character-class.regexp",
-				"constant.other.character-class.set.regexp",
-				"constant.other.character-class.regexp",
-				"constant.character.set.regexp"
+				"keyword.operator.or.regexp",
+				"keyword.control.anchor.regexp",
+				"keyword.operator.quantifier.regexp"
 			],
-			"settings": {
-				"foreground": "#d16969"
-			}
+			"settings": { "foreground": "#C792EA" }
 		},
 		{
-			"scope": ["keyword.operator.or.regexp", "keyword.control.anchor.regexp"],
-			"settings": {
-				"foreground": "#DCDCAA"
-			}
+			"name": "마크다운 제목",
+			"scope": ["markup.heading", "header"],
+			"settings": { "fontStyle": "bold", "foreground": "#82AAFF" }
 		},
 		{
-			"scope": "keyword.operator.quantifier.regexp",
-			"settings": {
-				"foreground": "#d7ba7d"
-			}
+			"name": "굵게",
+			"scope": "markup.bold",
+			"settings": { "fontStyle": "bold", "foreground": "#FFCB6B" }
 		},
 		{
-			"scope": ["constant.character", "constant.other.option"],
-			"settings": {
-				"foreground": "#569cd6"
-			}
+			"scope": "strong",
+			"settings": { "fontStyle": "bold" }
 		},
 		{
-			"scope": "constant.character.escape",
-			"settings": {
-				"foreground": "#d7ba7d"
-			}
+			"name": "기울임",
+			"scope": ["markup.italic", "emphasis"],
+			"settings": { "fontStyle": "italic" }
 		},
 		{
-			"scope": "entity.name.label",
-			"settings": {
-				"foreground": "#C8C8C8"
-			}
+			"name": "밑줄",
+			"scope": "markup.underline",
+			"settings": { "fontStyle": "underline" }
+		},
+		{
+			"name": "취소선",
+			"scope": "markup.strikethrough",
+			"settings": { "fontStyle": "strikethrough" }
+		},
+		{
+			"name": "인라인 코드",
+			"scope": "markup.inline.raw",
+			"settings": { "foreground": "#9EDBA5" }
+		},
+		{
+			"name": "인용",
+			"scope": "punctuation.definition.quote.begin.markdown",
+			"settings": { "foreground": "#8C959E" }
+		},
+		{
+			"name": "목록 기호",
+			"scope": "punctuation.definition.list.begin.markdown",
+			"settings": { "foreground": "#C792EA" }
+		},
+		{
+			"name": "diff 추가",
+			"scope": "markup.inserted",
+			"settings": { "foreground": "#9EDBA5" }
+		},
+		{
+			"name": "diff 삭제",
+			"scope": "markup.deleted",
+			"settings": { "foreground": "#FF7B7B" }
+		},
+		{
+			"name": "diff 변경, 헤더",
+			"scope": ["markup.changed", "meta.diff.header"],
+			"settings": { "foreground": "#82AAFF" }
+		},
+		{
+			"name": "잘못된 코드",
+			"scope": "invalid",
+			"settings": { "foreground": "#FF5555" }
 		}
 	],
 	"semanticHighlighting": true,
 	"semanticTokenColors": {
-		"newOperator": "#C586C0",
-		"stringLiteral": "#ce9178",
-		"customLiteral": "#DCDCAA",
-		"numberLiteral": "#b5cea8"
+		"newOperator": "#C792EA",
+		"property.readonly": "#9DDCEB",
+		"stringLiteral": "#9EDBA5",
+		"customLiteral": "#82AAFF",
+		"numberLiteral": "#F2A272"
 	}
 }

@@ -19,7 +19,7 @@ vsce package       # .vsix 생성
 ## 구조
 
 - `themes/Dark Charcoal Theme-color-theme.json` - 유일한 테마 파일
-- `package.json` - 메타데이터, 글꼴과 아이콘 기본 설정(`configurationDefaults`), 함께 설치되는 익스텐션(`extensionPack`)
+- `package.json` - 메타데이터, 글꼴, 아이콘, Git 자동 fetch 기본 설정(`configurationDefaults`), 함께 설치되는 익스텐션(`extensionPack`)
 - `scripts/validate-theme.js` - 테마 검증 스크립트
 - `.github/workflows/publish.yml` - Marketplace 배포와 GitHub Release 업로드
 
@@ -44,20 +44,21 @@ vsce package       # .vsix 생성
 
 ### 구문 색상
 
-터미널 ANSI 팔레트와 같은 계열을 사용합니다. 한쪽을 바꾸면 다른 쪽도 함께 확인합니다.
+키워드, 함수, 타입, 정규식, 태그는 터미널 ANSI 팔레트와 같은 색을 사용합니다. 한쪽을 바꾸면 다른 쪽도 함께 확인합니다.
 
 | 용도 | 색상 |
 | --- | --- |
-| 키워드 | `#C792EA` |
+| 키워드, `this`, `self` | `#C792EA` |
 | 함수 | `#82AAFF` |
 | 타입, 태그 속성, CSS 선택자 | `#FFCB6B` |
 | 문자열 | `#9EDBA5` |
-| 숫자, 언어 상수 | `#F2A272` |
-| 상수 변수, enum 멤버 | `#F5C29F` |
-| 속성, 객체 키 | `#9DDCEB` |
+| 변수 | `#F8F8F2` |
+| 매개변수 | `#F2A272` |
+| 숫자, 언어 상수, 상수 변수, enum 멤버 | `#D7BA7D` |
+| 속성, 객체 키 | `#9CDCFE` |
 | 정규식, 이스케이프 문자 | `#8BE9FD` |
-| 태그, `this` | `#FF7B7B` |
-| 주석 | `#8C959E` |
+| 태그 | `#FF6E6E` |
+| 주석 | `#6A9955` |
 
 ### 색상 수정 규칙
 
@@ -70,7 +71,7 @@ vsce package       # .vsix 생성
 ## package.json 주의사항
 
 - 익스텐션은 `extensionDependencies`가 아니라 `extensionPack`에 추가합니다. 그래야 사용자가 개별적으로 끄거나 제거할 수 있습니다.
-- `configurationDefaults`에는 테마의 모양과 관련된 설정만 넣습니다. `git.autofetch`처럼 동작을 바꾸는 설정은 넣지 않습니다.
+- `configurationDefaults`의 `git.autofetch: "all"`은 의도적으로 켜 둔 설정이므로 제거하지 않습니다.
 - 익스텐션 목록이 바뀌면 `README.md`의 표도 함께 수정합니다.
 
 ## 배포

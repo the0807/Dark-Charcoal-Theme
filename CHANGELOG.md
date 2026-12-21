@@ -4,6 +4,18 @@ All notable changes to the "dark-charcoal-theme" extension will be documented in
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.0.1] - 2026-12-22
+
+### Changed
+
+- Highlight function parameters so they stand out from other variables
+- Reuse the original theme colors for comments, numbers, constants, properties, operators and tags
+- Color `this` and `self` like keywords instead of red
+
+### Fixed
+
+- Restore the `git.autofetch: "all"` default removed in 2.0.0
+
 ## [2.0.0] - 2026-12-22
 
 ### Added

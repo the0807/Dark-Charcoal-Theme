@@ -307,8 +307,8 @@
 		"gitDecoration.modifiedResourceForeground": "#FFCB6B",
 		"gitDecoration.stageModifiedResourceForeground": "#FFCB6B",
 		"gitDecoration.renamedResourceForeground": "#8BE9FD",
-		"gitDecoration.deletedResourceForeground": "#FF7B7B",
-		"gitDecoration.stageDeletedResourceForeground": "#FF7B7B",
+		"gitDecoration.deletedResourceForeground": "#FF6E6E",
+		"gitDecoration.stageDeletedResourceForeground": "#FF6E6E",
 		"gitDecoration.conflictingResourceForeground": "#F2A272",
 		"gitDecoration.submoduleResourceForeground": "#82AAFF",
 		"gitDecoration.ignoredResourceForeground": "#808080",
@@ -316,7 +316,7 @@
 		// 차트
 		"charts.foreground": "#CCCCCC",
 		"charts.lines": "#80808080",
-		"charts.red": "#FF7B7B",
+		"charts.red": "#FF6E6E",
 		"charts.blue": "#82AAFF",
 		"charts.yellow": "#FFCB6B",
 		"charts.orange": "#F2A272",
@@ -341,8 +341,8 @@
 		"debugTokenExpression.name": "#C792EA",
 		"debugTokenExpression.value": "#CCCCCC",
 		"debugTokenExpression.string": "#9EDBA5",
-		"debugTokenExpression.number": "#F2A272",
-		"debugTokenExpression.boolean": "#F2A272",
+		"debugTokenExpression.number": "#D7BA7D",
+		"debugTokenExpression.boolean": "#D7BA7D",
 		"debugTokenExpression.error": "#FF6E6E",
 		"editor.stackFrameHighlightBackground": "#FFCB6B26",
 		"editor.focusedStackFrameHighlightBackground": "#50FA7B1F",
@@ -393,8 +393,9 @@
 		"terminal.ansiBrightWhite": "#FFFFFF"
 	},
 	// 구문 강조는 터미널 팔레트와 같은 계열을 사용
-	// 보라: 키워드 / 파랑: 함수 / 노랑: 타입 / 초록: 문자열
-	// 주황: 숫자, 상수 / 하늘: 속성, 정규식 / 빨강: 태그, this
+	// 보라: 키워드, this, self / 파랑: 함수 / 노랑: 타입 / 초록: 문자열
+	// 흰색: 변수 / 주황: 매개변수 / 모래색: 숫자, 상수
+	// 하늘: 속성, 정규식 / 빨강: 태그 / 녹색: 주석
 	"tokenColors": [
 		{
 			"name": "기본 텍스트 및 임베디드 코드",
@@ -413,11 +414,11 @@
 		{
 			"name": "주석",
 			"scope": ["comment", "punctuation.definition.comment"],
-			"settings": { "foreground": "#8C959E" }
+			"settings": { "foreground": "#6A9955" }
 		},
 		{
 			"name": "문자열",
-			"scope": ["string", "meta.embedded.assembly", "meta.preprocessor.string"],
+			"scope": ["string", "meta.embedded.assembly", "meta.preprocessor.string", "variable.parameter.url"],
 			"settings": { "foreground": "#9EDBA5" }
 		},
 		{
@@ -433,10 +434,10 @@
 				"meta.preprocessor.numeric",
 				"constant.sha.git-rebase"
 			],
-			"settings": { "foreground": "#F2A272" }
+			"settings": { "foreground": "#D7BA7D" }
 		},
 		{
-			"name": "변수, 매개변수",
+			"name": "변수",
 			"scope": [
 				"variable",
 				"meta.definition.variable.name",
@@ -446,9 +447,14 @@
 			"settings": { "foreground": "#F8F8F2" }
 		},
 		{
+			"name": "매개변수",
+			"scope": "variable.parameter",
+			"settings": { "foreground": "#F2A272" }
+		},
+		{
 			"name": "상수 변수, enum 멤버",
 			"scope": ["variable.other.constant", "variable.other.enummember"],
-			"settings": { "foreground": "#F5C29F" }
+			"settings": { "foreground": "#D7BA7D" }
 		},
 		{
 			"name": "속성, 객체 키",
@@ -463,12 +469,12 @@
 				"source.coffee.embedded",
 				"support.function.git-rebase"
 			],
-			"settings": { "foreground": "#9DDCEB" }
+			"settings": { "foreground": "#9CDCFE" }
 		},
 		{
 			"name": "this, self",
-			"scope": "variable.language",
-			"settings": { "foreground": "#FF7B7B" }
+			"scope": ["variable.language", "variable.parameter.function.language.special"],
+			"settings": { "foreground": "#C792EA" }
 		},
 		{
 			"name": "키워드, 저장소 타입",
@@ -485,7 +491,7 @@
 		{
 			"name": "연산자",
 			"scope": "keyword.operator",
-			"settings": { "foreground": "#B8C4D0" }
+			"settings": { "foreground": "#D4D4D4" }
 		},
 		{
 			"name": "단어 형태의 연산자",
@@ -568,7 +574,7 @@
 		{
 			"name": "HTML, XML 태그",
 			"scope": "entity.name.tag",
-			"settings": { "foreground": "#FF7B7B" }
+			"settings": { "foreground": "#FF6E6E" }
 		},
 		{
 			"name": "태그 괄호",
@@ -609,7 +615,7 @@
 				"constant.other.color.rgb-value",
 				"constant.other.rgb-value"
 			],
-			"settings": { "foreground": "#F2A272" }
+			"settings": { "foreground": "#D7BA7D" }
 		},
 		{
 			"name": "문자열 보간, PHP 태그",
@@ -696,7 +702,7 @@
 		{
 			"name": "인용",
 			"scope": "punctuation.definition.quote.begin.markdown",
-			"settings": { "foreground": "#8C959E" }
+			"settings": { "foreground": "#6A9955" }
 		},
 		{
 			"name": "목록 기호",
@@ -711,7 +717,7 @@
 		{
 			"name": "diff 삭제",
 			"scope": "markup.deleted",
-			"settings": { "foreground": "#FF7B7B" }
+			"settings": { "foreground": "#FF6E6E" }
 		},
 		{
 			"name": "diff 변경, 헤더",
@@ -727,9 +733,9 @@
 	"semanticHighlighting": true,
 	"semanticTokenColors": {
 		"newOperator": "#C792EA",
-		"property.readonly": "#9DDCEB",
+		"property.readonly": "#9CDCFE",
 		"stringLiteral": "#9EDBA5",
 		"customLiteral": "#82AAFF",
-		"numberLiteral": "#F2A272"
+		"numberLiteral": "#D7BA7D"
 	}
 }

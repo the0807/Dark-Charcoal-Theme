@@ -2,7 +2,7 @@
   "name": "dark-charcoal-theme",
   "displayName": "Dark Charcoal Theme",
   "description": "A charcoal (#212121) dark theme with a cohesive, high-contrast palette for the editor, UI and terminal",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "license": "MIT",
   "engines": {
     "vscode": "^1.70.0"
@@ -49,7 +49,8 @@
       "terminal.integrated.fontFamily": "'D2CodingLigature Nerd Font', D2Coding, Consolas, 'Courier New', monospace",
       "editor.fontFamily": "'D2CodingLigature Nerd Font', D2Coding, Consolas, 'Courier New', monospace",
       "markdown.preview.fontFamily": "'D2CodingLigature Nerd Font', D2Coding, -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif",
-      "workbench.iconTheme": "material-icon-theme"
+      "workbench.iconTheme": "material-icon-theme",
+      "git.autofetch": "all"
     }
   },
   "extensionPack": [

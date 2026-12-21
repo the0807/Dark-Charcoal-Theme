@@ -395,7 +395,7 @@
 	// 구문 강조는 터미널 팔레트와 같은 계열을 사용
 	// 보라: 키워드, this, self / 파랑: 함수 / 노랑: 타입 / 초록: 문자열
 	// 흰색: 변수 / 주황: 매개변수 / 모래색: 숫자, 상수
-	// 하늘: 속성, 정규식 / 빨강: 태그 / 녹색: 주석
+	// 하늘: 속성, 정규식 / 빨강: 태그 / 회색: 주석
 	"tokenColors": [
 		{
 			"name": "기본 텍스트 및 임베디드 코드",
@@ -414,7 +414,7 @@
 		{
 			"name": "주석",
 			"scope": ["comment", "punctuation.definition.comment"],
-			"settings": { "foreground": "#6A9955" }
+			"settings": { "foreground": "#909090" }
 		},
 		{
 			"name": "문자열",
@@ -453,7 +453,7 @@
 		},
 		{
 			"name": "상수 변수, enum 멤버",
-			"scope": ["variable.other.constant", "variable.other.enummember"],
+			"scope": ["variable.other.constant", "variable.other.enummember", "constant.other.caps"],
 			"settings": { "foreground": "#D7BA7D" }
 		},
 		{
@@ -462,6 +462,7 @@
 				"variable.other.property",
 				"variable.other.object.property",
 				"meta.object-literal.key",
+				"entity.name.tag.yaml", // YAML 키
 				"meta.structure.dictionary.key.python",
 				"support.type.property-name",
 				"support.type.vendored.property-name",
@@ -514,6 +515,7 @@
 			"name": "함수",
 			"scope": [
 				"entity.name.function",
+				"meta.function-call.generic", // Python 함수 호출 (Pylance 로딩 전)
 				"support.function",
 				"support.constant.handlebars",
 				"source.powershell variable.other.member",
@@ -702,7 +704,7 @@
 		{
 			"name": "인용",
 			"scope": "punctuation.definition.quote.begin.markdown",
-			"settings": { "foreground": "#6A9955" }
+			"settings": { "foreground": "#909090" }
 		},
 		{
 			"name": "목록 기호",

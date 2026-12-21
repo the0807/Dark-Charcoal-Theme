@@ -4,6 +4,17 @@ All notable changes to the "dark-charcoal-theme" extension will be documented in
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.0.2] - 2026-12-22
+
+### Changed
+
+- Change comments from green to gray so they no longer blend in with strings, especially in YAML files
+- Color YAML keys like JSON keys instead of HTML tags
+
+### Fixed
+
+- Color Python function calls and uppercase constants before the language server finishes loading
+
 ## [2.0.1] - 2026-12-22
 
 ### Changed

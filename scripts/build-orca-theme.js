@@ -34,6 +34,15 @@ const APP_TOKENS = {
 	"--sidebar-foreground": "sideBar.foreground",
 	"--worktree-sidebar-active": "list.inactiveSelectionBackground",
 	"--worktree-sidebar-active-border": "list.inactiveSelectionBackground",
+	"--worktree-sidebar-section-divider": "sideBar.border",
+	"--split-divider": "editorGroup.border",
+	"--split-divider-hover": "focusBorder",
+	"--chart-1": "charts.blue",
+	"--chart-2": "charts.green",
+	"--chart-3": "charts.yellow",
+	"--chart-4": "charts.purple",
+	"--chart-5": "charts.orange",
+	"--git-decoration-copied": "gitDecoration.renamedResourceForeground",
 	"--text-link": "textLink.foreground",
 	"--diff-added": "gitDecoration.addedResourceForeground",
 	"--diff-added-background": "diffEditor.insertedLineBackground",
@@ -107,6 +116,8 @@ function generate() {
 		foreground: color("terminal.foreground"),
 		background: color("terminal.background"),
 		cursor: color("terminalCursor.foreground"),
+		cursorAccent: color("terminalCursor.background"),
+		selectionBackground: color("terminal.selectionBackground"),
 	};
 	for (const name of ANSI) terminal[name] = color(`terminal.ansi${cap(name)}`);
 	for (const name of ANSI) terminal[`bright${cap(name)}`] = color(`terminal.ansiBright${cap(name)}`);
@@ -119,7 +130,9 @@ function generate() {
 			version: pkg.version,
 			execution: "data",
 			description: pkg.description,
+			author: { name: pkg.publisher, url: pkg.author.url },
 			license: pkg.license,
+			icon: pkg.icon,
 			repository: pkg.repository.url,
 			engines: { orca: ">=1.4.246" },
 			contributes: {

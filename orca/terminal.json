@@ -5,6 +5,8 @@
     "foreground": "#F8F8F2",
     "background": "#212121",
     "cursor": "#ECEFF4",
+    "cursorAccent": "#212121",
+    "selectionBackground": "#3D5276",
     "black": "#3A3A3A",
     "red": "#FF5555",
     "green": "#50FA7B",

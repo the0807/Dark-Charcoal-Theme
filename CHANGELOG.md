@@ -4,6 +4,17 @@ All notable changes to the "dark-charcoal-theme" extension will be documented in
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.1.3] - 2026-12-22
+
+### Added
+
+- Add an icon and author to the Orca plugin
+- Add terminal selection and cursor text colors to the Orca terminal theme
+
+### Changed
+
+- Match Orca split dividers, sidebar divider, charts and copied files to the theme palette
+
 ## [2.1.2] - 2026-12-22
 
 ### Changed

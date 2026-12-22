@@ -26,7 +26,7 @@
 ---
 
 ### 🐋 **Use in Orca**  
-The Orca plugin includes an app theme and a terminal theme with the same palette. Extensions, icons and font settings are for VS Code only.  
+Requires Orca 1.4.246 or later. The Orca plugin includes an app theme and a terminal theme with the same palette. Extensions, icons and font settings are for VS Code only.  
 1. Open **Settings → Plugins** and install **Dark Charcoal Theme** from the community catalog, or run `orca plugin install https://github.com/the0807/Dark-Charcoal-Theme`  
 2. Select **Dark Charcoal** as the dark theme and the terminal theme in **Settings → Appearance**  
 

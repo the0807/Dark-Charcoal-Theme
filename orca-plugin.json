@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "dark-charcoal-theme",
   "name": "Dark Charcoal Theme",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "execution": "data",
   "description": "A charcoal dark theme with a cohesive, high-contrast palette for the editor, UI and terminal",
   "author": {
@@ -33,10 +33,15 @@
   },
   "capabilities": [],
   "cover": {
-    "path": "orca/images/chat.png",
-    "alt": "A chat in Orca with the Dark Charcoal theme"
+    "path": "orca/images/cover.png",
+    "alt": "Dark Charcoal Theme logo and name above a chat in Orca"
   },
   "screenshots": [
+    {
+      "path": "orca/images/chat.png",
+      "alt": "A chat in Orca with the Dark Charcoal theme",
+      "caption": "Chat"
+    },
     {
       "path": "orca/images/editor.png",
       "alt": "TypeScript code in Orca with the Dark Charcoal theme",

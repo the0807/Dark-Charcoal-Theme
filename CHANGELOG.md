@@ -4,6 +4,12 @@ All notable changes to the "dark-charcoal-theme" extension will be documented in
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.1.4] - 2026-12-22
+
+### Changed
+
+- Replace the Orca plugin cover with one that shows the logo and name, and move the chat image to the screenshots
+
 ## [2.1.3] - 2026-12-22
 
 ### Added

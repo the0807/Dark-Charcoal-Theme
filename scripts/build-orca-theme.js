@@ -140,8 +140,9 @@ function generate() {
 				terminalThemes: [{ id: "dark-charcoal", title: "Dark Charcoal", path: "orca/terminal.json" }],
 			},
 			capabilities: [],
-			cover: { path: "orca/images/chat.png", alt: "A chat in Orca with the Dark Charcoal theme" },
+			cover: { path: "orca/images/cover.png", alt: "Dark Charcoal Theme logo and name above a chat in Orca" },
 			screenshots: [
+				{ path: "orca/images/chat.png", alt: "A chat in Orca with the Dark Charcoal theme", caption: "Chat" },
 				{ path: "orca/images/editor.png", alt: "TypeScript code in Orca with the Dark Charcoal theme", caption: "Editor" },
 				{ path: "orca/images/diff.png", alt: "A diff in Orca with the Dark Charcoal theme", caption: "Diff" },
 				{ path: "orca/images/terminal.png", alt: "The Orca terminal with the Dark Charcoal theme", caption: "Terminal" },

@@ -4,6 +4,12 @@ All notable changes to the "dark-charcoal-theme" extension will be documented in
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.1.0] - 2026-12-22
+
+### Added
+
+- Add an [Orca](https://github.com/stablyai/orca) plugin with matching app and terminal themes, generated from the VS Code theme
+
 ## [2.0.3] - 2026-12-22
 
 ### Changed

@@ -1,8 +1,8 @@
 {
   "name": "dark-charcoal-theme",
   "displayName": "Dark Charcoal Theme",
-  "description": "A charcoal (#212121) dark theme with a cohesive, high-contrast palette for the editor, UI and terminal",
-  "version": "2.0.3",
+  "description": "A charcoal dark theme with a cohesive, high-contrast palette for the editor, UI and terminal",
+  "version": "2.1.0",
   "license": "MIT",
   "engines": {
     "vscode": "^1.70.0"
@@ -35,6 +35,7 @@
     "theme": "dark"
   },
   "scripts": {
+    "build:orca": "node scripts/build-orca-theme.js",
     "validate": "node scripts/validate-theme.js"
   },
   "contributes": {

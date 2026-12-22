@@ -1,7 +1,8 @@
-// 테마 검증: JSON 유효성, 중복 정의, 색상 형식, 글자 대비(WCAG), 태그와 버전 일치
+// 테마 검증: JSON 유효성, 중복 정의, 색상 형식, 글자 대비(WCAG), 태그와 버전 일치, Orca 파일 최신 여부
 // 사용법: node scripts/validate-theme.js [vX.Y.Z]
 const fs = require("fs");
 const path = require("path");
+const { generate, stripComments } = require("./build-orca-theme");
 
 const root = path.join(__dirname, "..");
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
@@ -11,10 +12,6 @@ const tag = process.argv[2];
 if (tag && tag !== `v${pkg.version}`) {
 	errors.push(`태그 ${tag}와 package.json 버전 ${pkg.version}이 다릅니다`);
 }
-
-// 문자열은 그대로 두고 주석만 제거
-const stripComments = (s) =>
-	s.replace(/"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m) => (m[0] === '"' ? m : ""));
 
 const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const alpha = (hex) => (hex.length === 9 ? parseInt(hex.slice(7), 16) / 255 : 1);
@@ -87,6 +84,13 @@ for (const { path: themePath } of pkg.contributes.themes) {
 		check(`${fg} / ${back}`, colors[fg], colors[back]);
 	}
 	console.log(`${theme.name}: UI 색상 ${Object.keys(colors).length}개, 구문 규칙 ${tokenColors.length}개`);
+}
+
+for (const [file, text] of Object.entries(generate())) {
+	const target = path.join(root, file);
+	if (!fs.existsSync(target) || fs.readFileSync(target, "utf8").replace(/\r\n/g, "\n") !== text) {
+		errors.push(`${file}이 최신이 아닙니다. npm run build:orca를 실행하세요`);
+	}
 }
 
 if (errors.length) {

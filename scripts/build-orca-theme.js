@@ -1,0 +1,153 @@
+// VS Code 테마에서 Orca 플러그인 파일을 생성
+// 사용법: node scripts/build-orca-theme.js
+const fs = require("fs");
+const path = require("path");
+
+const root = path.join(__dirname, "..");
+const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
+
+// 문자열은 그대로 두고 주석만 제거
+const stripComments = (s) =>
+	s.replace(/"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m) => (m[0] === '"' ? m : ""));
+
+// Orca 색 항목 -> VS Code 색상 키
+const APP_TOKENS = {
+	"--background": "editor.background",
+	"--foreground": "editor.foreground",
+	"--editor-surface": "editor.background",
+	"--card": "editor.background",
+	"--popover": "quickInput.background",
+	"--popover-foreground": "foreground",
+	"--primary": "button.background",
+	"--primary-foreground": "button.foreground",
+	"--secondary": "button.secondaryBackground",
+	"--secondary-foreground": "button.secondaryForeground",
+	"--muted": "editorWidget.background",
+	"--muted-foreground": "descriptionForeground",
+	"--accent": "list.inactiveSelectionBackground",
+	"--accent-foreground": "list.inactiveSelectionForeground",
+	"--border": "sideBar.border",
+	"--floating-border": "input.border",
+	"--input": "input.border",
+	"--ring": "focusBorder",
+	"--sidebar": "sideBar.background",
+	"--sidebar-foreground": "sideBar.foreground",
+	"--worktree-sidebar-active": "list.activeSelectionBackground",
+	"--text-link": "textLink.foreground",
+	"--diff-added": "gitDecoration.addedResourceForeground",
+	"--diff-added-background": "diffEditor.insertedLineBackground",
+	"--diff-added-emphasis": "diffEditor.insertedTextBackground",
+	"--diff-removed": "gitDecoration.deletedResourceForeground",
+	"--diff-removed-background": "diffEditor.removedLineBackground",
+	"--diff-removed-emphasis": "diffEditor.removedTextBackground",
+	"--git-decoration-added": "gitDecoration.addedResourceForeground",
+	"--git-decoration-modified": "gitDecoration.modifiedResourceForeground",
+	"--git-decoration-deleted": "gitDecoration.deletedResourceForeground",
+	"--git-decoration-renamed": "gitDecoration.renamedResourceForeground",
+	"--git-decoration-untracked": "gitDecoration.untrackedResourceForeground",
+	"--git-decoration-ignored": "gitDecoration.ignoredResourceForeground",
+};
+
+// Orca 에디터가 파이썬, YAML 등에 쓰는 자체 토큰 이름 -> 색을 가져올 스코프
+const EDITOR_TOKENS = {
+	constant: "constant.language",
+	"variable.predefined.python": "variable.language", // self
+	"type.yaml": "entity.name.tag.yaml", // 키
+	"keyword.yaml": "constant.language", // true, null
+};
+
+const ANSI = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"];
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+// 배경 위에서 같은 색으로 보이는 60% 반투명 색. Orca는 불투명한 선택 색이 검색 결과를 가림
+const translucent = (color, background) => {
+	const channel = (hex, i) => parseInt(hex.slice(i, i + 2), 16);
+	const rgb = [1, 3, 5].map((i) => {
+		const c = Math.round((channel(color, i) - channel(background, i) * 0.4) / 0.6);
+		return Math.min(255, Math.max(0, c)).toString(16).padStart(2, "0");
+	});
+	return `#${rgb.join("")}99`.toUpperCase();
+};
+
+// Orca는 공백이 있는 스코프를 읽지 않으므로 "source.css variable"은 "variable.css"로 바꾸고 나머지는 제외
+const convertScope = (scope) => {
+	if (!scope.includes(" ")) return scope;
+	const match = scope.match(/^source\.(?:\w+\.)*(\w+) ([\w.-]+)$/);
+	return match && `${match[2]}.${match[1]}`;
+};
+
+function generate() {
+	const pkg = readJson("package.json");
+	const source = fs.readFileSync(path.join(root, pkg.contributes.themes[0].path), "utf8");
+	const { colors, tokenColors } = JSON.parse(stripComments(source));
+	const color = (key) => {
+		if (!colors[key]) throw new Error(`테마에 없는 색상 키: ${key}`);
+		return colors[key];
+	};
+
+	const scopeColor = (scope) => {
+		const rule = tokenColors.find((t) => [].concat(t.scope).includes(scope));
+		if (!rule) throw new Error(`테마에 없는 스코프: ${scope}`);
+		return rule.settings.foreground;
+	};
+
+	const tokens = Object.fromEntries(Object.entries(APP_TOKENS).map(([k, v]) => [k, color(v)]));
+	tokens["--editor-selection"] = translucent(color("editor.selectionBackground"), color("editor.background"));
+
+	const terminal = {
+		foreground: color("terminal.foreground"),
+		background: color("terminal.background"),
+		cursor: color("terminalCursor.foreground"),
+	};
+	for (const name of ANSI) terminal[name] = color(`terminal.ansi${cap(name)}`);
+	for (const name of ANSI) terminal[`bright${cap(name)}`] = color(`terminal.ansiBright${cap(name)}`);
+
+	const files = {
+		"orca-plugin.json": {
+			manifestVersion: 2,
+			id: pkg.name,
+			publisher: pkg.publisher,
+			name: pkg.displayName,
+			version: pkg.version,
+			execution: "data",
+			description: pkg.description,
+			license: pkg.license,
+			repository: pkg.repository.url,
+			engines: { orca: ">=1.4.245" },
+			contributes: {
+				themes: [{ id: "dark-charcoal", title: "Dark Charcoal", path: "orca/theme.json" }],
+				terminalThemes: [{ id: "dark-charcoal", title: "Dark Charcoal", path: "orca/terminal.json" }],
+			},
+			capabilities: [],
+		},
+		"orca/theme.json": {
+			schemaVersion: 1,
+			base: "dark",
+			tokens,
+			tokenColors: [
+				...tokenColors.map(({ scope, settings }) => ({
+					scope: [].concat(scope).map(convertScope).filter(Boolean),
+					settings,
+				})),
+				...Object.entries(EDITOR_TOKENS).map(([scope, from]) => ({
+					scope,
+					settings: { foreground: scopeColor(from) },
+				})),
+			],
+		},
+		"orca/terminal.json": { schemaVersion: 1, mode: "dark", terminal },
+	};
+	return Object.fromEntries(
+		Object.entries(files).map(([file, data]) => [file, `${JSON.stringify(data, null, 2)}\n`]),
+	);
+}
+
+module.exports = { generate, stripComments };
+
+if (require.main === module) {
+	fs.mkdirSync(path.join(root, "orca"), { recursive: true });
+	for (const [file, text] of Object.entries(generate())) {
+		fs.writeFileSync(path.join(root, file), text);
+		console.log(`${file} (${Buffer.byteLength(text)}바이트)`);
+	}
+}

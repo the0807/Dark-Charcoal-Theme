@@ -5,3 +5,5 @@ scripts/**
 .gitignore
 .gitattributes
 CLAUDE.md
+orca/**
+orca-plugin.json

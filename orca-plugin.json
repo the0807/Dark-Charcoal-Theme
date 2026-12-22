@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 2,
+  "id": "dark-charcoal-theme",
+  "publisher": "the0807",
+  "name": "Dark Charcoal Theme",
+  "version": "2.1.0",
+  "execution": "data",
+  "description": "A charcoal dark theme with a cohesive, high-contrast palette for the editor, UI and terminal",
+  "license": "MIT",
+  "repository": "https://github.com/the0807/Dark-Charcoal-Theme",
+  "engines": {
+    "orca": ">=1.4.245"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "dark-charcoal",
+        "title": "Dark Charcoal",
+        "path": "orca/theme.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "dark-charcoal",
+        "title": "Dark Charcoal",
+        "path": "orca/terminal.json"
+      }
+    ]
+  },
+  "capabilities": []
+}

@@ -4,11 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트 개요
 
-**Dark Charcoal Theme**은 VS Code 컬러 테마 익스텐션입니다. 빌드 단계와 런타임 코드가 없으며, 핵심 작업물은 테마 JSON 파일 하나입니다.
+**Dark Charcoal Theme**은 VS Code 컬러 테마 익스텐션이자 [Orca](https://github.com/stablyai/orca) 테마 플러그인입니다. 빌드 단계와 런타임 코드가 없으며, 핵심 작업물은 테마 JSON 파일 하나입니다.
 
 ## 명령어
 
 ```bash
+npm run build:orca # VS Code 테마에서 Orca 플러그인 파일 생성
 npm run validate   # 테마 검증 (의존성 설치 불필요)
 vsce ls            # 패키지에 포함될 파일 확인
 vsce package       # .vsix 생성
@@ -18,8 +19,10 @@ vsce package       # .vsix 생성
 
 ## 구조
 
-- `themes/Dark Charcoal Theme-color-theme.json` - 유일한 테마 파일
+- `themes/Dark Charcoal Theme-color-theme.json` - 직접 수정하는 유일한 테마 파일
 - `package.json` - 메타데이터, 글꼴, 아이콘, Git 자동 fetch 기본 설정(`configurationDefaults`), 함께 설치되는 익스텐션(`extensionPack`)
+- `orca-plugin.json`, `orca/` - 생성되는 Orca 플러그인 파일
+- `scripts/build-orca-theme.js` - Orca 플러그인 파일 생성 스크립트
 - `scripts/validate-theme.js` - 테마 검증 스크립트
 - `.github/workflows/publish.yml` - Marketplace 배포와 GitHub Release 업로드
 
@@ -68,7 +71,14 @@ vsce package       # .vsix 생성
 - 글자색은 배경과의 대비가 4.5 이상이어야 합니다. `terminal.ansiBlack`은 주로 배경으로 쓰이는 색이라 예외입니다.
 - 같은 색상 키나 스코프를 두 번 정의하지 않습니다.
 - 새로운 글자색/배경색 조합을 추가하면 `scripts/validate-theme.js`의 대비 검사 목록에도 넣습니다.
-- 수정 후 `npm run validate`를 실행합니다. 존재하지 않는 색상 키는 검사하지 않으므로 키 이름은 직접 확인합니다.
+- 수정 후 `npm run build:orca`와 `npm run validate`를 실행합니다. 존재하지 않는 색상 키는 검사하지 않으므로 키 이름은 직접 확인합니다.
+
+## Orca 플러그인
+
+- `orca-plugin.json`과 `orca/`는 직접 수정하지 않습니다. 테마나 `package.json`을 고친 뒤 `npm run build:orca`로 다시 생성하며, 최신이 아니면 검증이 실패합니다.
+- Orca 색 항목과 VS Code 색상 키의 연결은 `scripts/build-orca-theme.js`의 `APP_TOKENS`에서 바꿉니다.
+- Orca는 `semanticTokenColors`와 공백이 있는 스코프를 읽지 않습니다. 파이썬, YAML은 Orca 자체 토큰 이름을 쓰므로 `EDITOR_TOKENS`로 색을 맞춥니다.
+- 파이썬 함수는 Orca가 클래스와 같은 토큰으로 처리해 타입 색으로 나옵니다.
 
 ## package.json 주의사항
 
@@ -78,7 +88,9 @@ vsce package       # .vsix 생성
 
 ## 배포
 
-1. `package.json`의 `version`을 올리고 `CHANGELOG.md`에 변경 내역을 영어로 추가합니다.
+1. `package.json`의 `version`을 올리고 `npm run build:orca`를 실행한 뒤, `CHANGELOG.md`에 변경 내역을 영어로 추가합니다.
 2. 커밋 후 같은 버전의 `vX.Y.Z` 태그를 푸시합니다.
 
 `v*` 태그를 푸시하면 **Marketplace에 자동으로 배포됩니다**. 태그와 `package.json`의 버전이 다르면 검증 단계에서 중단됩니다. 배포에는 저장소 secret `VSCE_PAT`가 필요합니다.
+
+Orca 커뮤니티 카탈로그는 저장소의 `orca-plugin` 토픽과 최신 `vX.Y.Z` 태그를 보고 새 버전을 직접 가져갑니다. 등록 상태는 `https://orca.dev/plugins/the0807/Dark-Charcoal-Theme`에서 확인합니다.

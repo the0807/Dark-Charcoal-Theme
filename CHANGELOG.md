@@ -4,6 +4,14 @@ All notable changes to the "dark-charcoal-theme" extension will be documented in
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.0.3] - 2026-12-22
+
+### Changed
+
+- Use a translucent accent blue instead of navy for the selected row in the command palette, lists, suggestions and peek view
+- Match symbol, debug and Git graph icons, merge editor, badges and other remaining VS Code default colors to the theme palette
+- Soften diff backgrounds
+
 ## [2.0.2] - 2026-12-22
 
 ### Changed

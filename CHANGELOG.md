@@ -4,6 +4,22 @@ All notable changes to the "dark-charcoal-theme" extension will be documented in
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.1.1] - 2026-12-22
+
+### Added
+
+- Add a cover image and screenshots to the Orca plugin page
+
+### Changed
+
+- Require Orca 1.4.246 or later for the Orca plugin
+- Use a neutral gray for the active workspace in the Orca sidebar
+- Soften the line number background of changed lines in Orca diffs
+
+### Fixed
+
+- Match the Orca chat background to the editor and terminal background
+
 ## [2.1.0] - 2026-12-22
 
 ### Added

@@ -32,14 +32,16 @@ const APP_TOKENS = {
 	"--ring": "focusBorder",
 	"--sidebar": "sideBar.background",
 	"--sidebar-foreground": "sideBar.foreground",
-	"--worktree-sidebar-active": "list.activeSelectionBackground",
+	"--worktree-sidebar-active": "list.inactiveSelectionBackground",
 	"--text-link": "textLink.foreground",
 	"--diff-added": "gitDecoration.addedResourceForeground",
 	"--diff-added-background": "diffEditor.insertedLineBackground",
 	"--diff-added-emphasis": "diffEditor.insertedTextBackground",
+	"--diff-added-gutter": "diffEditor.insertedTextBackground",
 	"--diff-removed": "gitDecoration.deletedResourceForeground",
 	"--diff-removed-background": "diffEditor.removedLineBackground",
 	"--diff-removed-emphasis": "diffEditor.removedTextBackground",
+	"--diff-removed-gutter": "diffEditor.removedTextBackground",
 	"--git-decoration-added": "gitDecoration.addedResourceForeground",
 	"--git-decoration-modified": "gitDecoration.modifiedResourceForeground",
 	"--git-decoration-deleted": "gitDecoration.deletedResourceForeground",
@@ -59,15 +61,18 @@ const EDITOR_TOKENS = {
 const ANSI = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"];
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
-// 배경 위에서 같은 색으로 보이는 60% 반투명 색. Orca는 불투명한 선택 색이 검색 결과를 가림
-const translucent = (color, background) => {
+// other를 ratio만큼 섞었을 때 result가 되는 색
+const unmix = (result, other, ratio) => {
 	const channel = (hex, i) => parseInt(hex.slice(i, i + 2), 16);
 	const rgb = [1, 3, 5].map((i) => {
-		const c = Math.round((channel(color, i) - channel(background, i) * 0.4) / 0.6);
+		const c = Math.round((channel(result, i) - channel(other, i) * ratio) / (1 - ratio));
 		return Math.min(255, Math.max(0, c)).toString(16).padStart(2, "0");
 	});
-	return `#${rgb.join("")}99`.toUpperCase();
+	return `#${rgb.join("")}`.toUpperCase();
 };
+
+// Orca가 다크 모드 채팅 배경에 섞는 글자색 비율 (Orca main.css의 --chat-canvas-mix)
+const CHAT_CANVAS_MIX = 0.05;
 
 // Orca는 공백이 있는 스코프를 읽지 않으므로 "source.css variable"은 "variable.css"로 바꾸고 나머지는 제외
 const convertScope = (scope) => {
@@ -92,7 +97,10 @@ function generate() {
 	};
 
 	const tokens = Object.fromEntries(Object.entries(APP_TOKENS).map(([k, v]) => [k, color(v)]));
-	tokens["--editor-selection"] = translucent(color("editor.selectionBackground"), color("editor.background"));
+	// 채팅 배경이 에디터 배경과 같아지도록 기본 배경을 낮춤
+	tokens["--background"] = unmix(color("editor.background"), color("editor.foreground"), CHAT_CANVAS_MIX);
+	// 불투명한 선택 색은 검색 결과를 가리므로 같은 색으로 보이는 60% 반투명 색을 사용
+	tokens["--editor-selection"] = `${unmix(color("editor.selectionBackground"), color("editor.background"), 0.4)}99`;
 
 	const terminal = {
 		foreground: color("terminal.foreground"),
@@ -106,19 +114,25 @@ function generate() {
 		"orca-plugin.json": {
 			manifestVersion: 2,
 			id: pkg.name,
-			publisher: pkg.publisher,
 			name: pkg.displayName,
 			version: pkg.version,
 			execution: "data",
 			description: pkg.description,
 			license: pkg.license,
 			repository: pkg.repository.url,
-			engines: { orca: ">=1.4.245" },
+			engines: { orca: ">=1.4.246" },
 			contributes: {
 				themes: [{ id: "dark-charcoal", title: "Dark Charcoal", path: "orca/theme.json" }],
 				terminalThemes: [{ id: "dark-charcoal", title: "Dark Charcoal", path: "orca/terminal.json" }],
 			},
 			capabilities: [],
+			cover: { path: "orca/images/chat.png", alt: "A chat in Orca with the Dark Charcoal theme" },
+			screenshots: [
+				{ path: "orca/images/editor.png", alt: "TypeScript code in Orca with the Dark Charcoal theme", caption: "Editor" },
+				{ path: "orca/images/diff.png", alt: "A diff in Orca with the Dark Charcoal theme", caption: "Diff" },
+				{ path: "orca/images/terminal.png", alt: "The Orca terminal with the Dark Charcoal theme", caption: "Terminal" },
+				{ path: "orca/images/python.png", alt: "Python code in Orca with the Dark Charcoal theme", caption: "Python" },
+			],
 		},
 		"orca/theme.json": {
 			schemaVersion: 1,

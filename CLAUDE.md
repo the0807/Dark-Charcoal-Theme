@@ -75,9 +75,11 @@ vsce package       # .vsix 생성
 
 ## Orca 플러그인
 
-- `orca-plugin.json`과 `orca/`는 직접 수정하지 않습니다. 테마나 `package.json`을 고친 뒤 `npm run build:orca`로 다시 생성하며, 최신이 아니면 검증이 실패합니다.
+- `orca-plugin.json`, `orca/theme.json`, `orca/terminal.json`은 직접 수정하지 않습니다. 테마나 `package.json`을 고친 뒤 `npm run build:orca`로 다시 생성하며, 최신이 아니면 검증이 실패합니다.
+- `orca/images/`는 Orca 플러그인 페이지에 나오는 이미지입니다. `chat.png`가 대표 이미지이고 나머지는 스크린샷입니다. 구문 색이나 배경이 크게 바뀌면 새로 찍습니다.
 - Orca 색 항목과 VS Code 색상 키의 연결은 `scripts/build-orca-theme.js`의 `APP_TOKENS`에서 바꿉니다.
 - Orca는 `semanticTokenColors`와 공백이 있는 스코프를 읽지 않습니다. 파이썬, YAML은 Orca 자체 토큰 이름을 쓰므로 `EDITOR_TOKENS`로 색을 맞춥니다.
+- Orca는 다크 모드 채팅 배경에 글자색을 5% 섞습니다. 섞인 결과가 `#212121`이 되도록 `--background`만 `#161616`으로 낮춰 생성합니다.
 - 파이썬 함수는 Orca가 클래스와 같은 토큰으로 처리해 타입 색으로 나옵니다.
 
 ## package.json 주의사항

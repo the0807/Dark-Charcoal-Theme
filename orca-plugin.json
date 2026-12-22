@@ -1,15 +1,14 @@
 {
   "manifestVersion": 2,
   "id": "dark-charcoal-theme",
-  "publisher": "the0807",
   "name": "Dark Charcoal Theme",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "execution": "data",
   "description": "A charcoal dark theme with a cohesive, high-contrast palette for the editor, UI and terminal",
   "license": "MIT",
   "repository": "https://github.com/the0807/Dark-Charcoal-Theme",
   "engines": {
-    "orca": ">=1.4.245"
+    "orca": ">=1.4.246"
   },
   "contributes": {
     "themes": [
@@ -27,5 +26,31 @@
       }
     ]
   },
-  "capabilities": []
+  "capabilities": [],
+  "cover": {
+    "path": "orca/images/chat.png",
+    "alt": "A chat in Orca with the Dark Charcoal theme"
+  },
+  "screenshots": [
+    {
+      "path": "orca/images/editor.png",
+      "alt": "TypeScript code in Orca with the Dark Charcoal theme",
+      "caption": "Editor"
+    },
+    {
+      "path": "orca/images/diff.png",
+      "alt": "A diff in Orca with the Dark Charcoal theme",
+      "caption": "Diff"
+    },
+    {
+      "path": "orca/images/terminal.png",
+      "alt": "The Orca terminal with the Dark Charcoal theme",
+      "caption": "Terminal"
+    },
+    {
+      "path": "orca/images/python.png",
+      "alt": "Python code in Orca with the Dark Charcoal theme",
+      "caption": "Python"
+    }
+  ]
 }

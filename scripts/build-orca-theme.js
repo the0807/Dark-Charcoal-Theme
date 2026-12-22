@@ -33,6 +33,7 @@ const APP_TOKENS = {
 	"--sidebar": "sideBar.background",
 	"--sidebar-foreground": "sideBar.foreground",
 	"--worktree-sidebar-active": "list.inactiveSelectionBackground",
+	"--worktree-sidebar-active-border": "list.inactiveSelectionBackground",
 	"--text-link": "textLink.foreground",
 	"--diff-added": "gitDecoration.addedResourceForeground",
 	"--diff-added-background": "diffEditor.insertedLineBackground",

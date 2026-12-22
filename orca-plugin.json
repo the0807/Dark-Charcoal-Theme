@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "dark-charcoal-theme",
   "name": "Dark Charcoal Theme",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "execution": "data",
   "description": "A charcoal dark theme with a cohesive, high-contrast palette for the editor, UI and terminal",
   "license": "MIT",

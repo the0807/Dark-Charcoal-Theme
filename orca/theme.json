@@ -23,6 +23,7 @@
     "--sidebar": "#212121",
     "--sidebar-foreground": "#CCCCCC",
     "--worktree-sidebar-active": "#333333",
+    "--worktree-sidebar-active-border": "#333333",
     "--text-link": "#82AAFF",
     "--diff-added": "#9EDBA5",
     "--diff-added-background": "#9EDBA514",

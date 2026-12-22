@@ -4,6 +4,12 @@ All notable changes to the "dark-charcoal-theme" extension will be documented in
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.1.2] - 2026-12-22
+
+### Changed
+
+- Remove the visible border around the active workspace in the Orca sidebar
+
 ## [2.1.1] - 2026-12-22
 
 ### Added

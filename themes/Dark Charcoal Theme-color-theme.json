@@ -291,10 +291,10 @@
 		"minimap.warningHighlight": "#FFCB6BB3",
 
 		// diff, 병합 충돌
-		"diffEditor.insertedTextBackground": "#9EDBA526",
-		"diffEditor.insertedLineBackground": "#9EDBA514",
-		"diffEditor.removedTextBackground": "#FF6E6E2E",
-		"diffEditor.removedLineBackground": "#FF6E6E17",
+		"diffEditor.insertedTextBackground": "#2EA04340",
+		"diffEditor.insertedLineBackground": "#2EA04326",
+		"diffEditor.removedTextBackground": "#F8514940",
+		"diffEditor.removedLineBackground": "#F8514926",
 		"diffEditor.diagonalFill": "#FFFFFF1A",
 		"diffEditor.border": "#333333",
 		"merge.currentHeaderBackground": "#50FA7B4D",

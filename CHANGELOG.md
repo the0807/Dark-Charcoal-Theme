@@ -4,6 +4,12 @@ All notable changes to the "dark-charcoal-theme" extension will be documented in
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [2.1.5] - 2026-12-26
+
+### Changed
+
+- Make added and removed backgrounds in the diff editor and Orca diffs more vivid
+
 ## [2.1.4] - 2026-12-22
 
 ### Changed
